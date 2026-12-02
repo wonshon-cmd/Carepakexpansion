@@ -283,6 +283,14 @@ h2 em{font-style:normal;color:var(--blue)}
 .mr em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:1px 6px;margin-left:auto}
 .mr .chg{background:#FFF4D6;color:#8A6100}.mr .new{background:#EDF8F3;color:#2FA36B}.mr .st{background:var(--redwash);color:#B93B30}
 .mr li.stop b{text-decoration:line-through;color:var(--muted)}.mr li.more{color:var(--deep);font-weight:600}
+
+.wfc{background:#fff;color:var(--ink);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:12.5px}
+.wfc ol{list-style:none;margin:0;padding:0}
+.wfc li{display:flex;gap:8px;align-items:center;padding:3px 0;color:var(--muted);transition:color .3s}
+.wfc li i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);position:relative;transition:all .3s}
+.wfc li.now i{border-color:var(--blue);animation:ring 1.2s infinite}
+.wfc li.done{color:var(--ink);font-weight:600}.wfc li.done i{background:#2FA36B;border-color:#2FA36B}
+.wfc li.done i::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 </style></head><body>
 <div id="stage">
 
@@ -347,8 +355,6 @@ h2 em{font-style:normal;color:var(--blue)}
       <div class="pt a d3"><svg class="ic"><use href="#i-portal"/></svg><div><b>Provider-facing portal</b><p>Doctors and hospital staff see every update live</p></div></div>
       <div class="eq a d4">=</div>
       <div class="pt win a d4"><svg class="ic"><use href="#i-heart"/></svg><div><b>Complex patients come to us</b><p>No callbacks, fewer readmissions</p></div></div>
-      <div class="wfh a d5">Hospital discharge workflow</div>
-      <ol id="wf" class="a d5"><li><i></i>Discharge list</li><li><i></i>Insurance</li><li><i></i>Med change</li><li><i></i>Med rec</li><li><i></i>Bedside delivery</li><li><i></i>Follow-up</li></ol>
     </div>
     <div class="live a d3">
       <div class="lh"><span class="pdot"></span><div><b>Provider portal · Rosa M., 78</b><span>Auto-updates · illustrative</span></div></div>
@@ -430,19 +436,18 @@ addEventListener('resize',fit);fit();
 function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),s0=performance.now(),dur=1400,delay=900;el.textContent=(0).toFixed(dec);
  const step=t=>{const p=Math.min(1,(t-s0-delay)/dur);if(p<0)return requestAnimationFrame(step);const e=1-Math.pow(1-p,3);el.textContent=to>=1000?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 let run=0;
-const CHAT=[['them','Discharge planner','Rosa M. goes home at 2 pm. Discharge list sent.',0],
- ['us','Carepak','Received. Insurance checked ✓',1],
- ['them','Hospitalist','Change metoprolol to 50 mg twice daily.',-1],
- ['us','Carepak','Med change applied ✓',2],
- ['them','Dr. Kim (PCP)','Can you send me her med rec?',-1],
- ['us','Carepak',`Here it is:<div class="mr"><div class="mrh"><b>Med rec · Rosa M., 78</b><span>reconciled 12/02 · 10 meds</span></div><ul><li><b>Metoprolol 50 mg</b> twice daily <em class="chg">changed</em></li><li><b>Apixaban 5 mg</b> twice daily <em class="new">new</em></li><li><b>Metformin 500 mg</b> twice daily</li><li><b>Atorvastatin 40 mg</b> at bedtime</li><li class="stop"><b>Lisinopril 10 mg</b> daily <em class="st">stopped</em></li><li class="more">+ 6 more, no conflicts ✓</li></ul></div>`,3],
- ['us','Carepak','Delivered to room 412 ✓ Nurse signed.',4],
- ['us','Carepak','Monthly follow-up booked.',5]];
+const CHAT=[['them','Discharge planner','Rosa M. is being discharged at 2 pm. Can you organize everything?'],
+ ['us','Carepak',`On it.<div class="wfc"><div class="mrh"><b>Discharge workflow · Rosa M.</b><span>live</span></div><ol><li><i></i>Discharge list received</li><li><i></i>Insurance + prior auth approved</li><li><i></i>Med change applied (metoprolol 50 mg)</li><li><i></i>Meds filled</li><li><i></i>Walker + glucose meter added</li><li><i></i>Delivered to room 412, nurse signed</li></ol></div>`],
+ ['us','Carepak','All resolved ✓ Follow-up call booked.'],
+ ['them','Dr. Kim (PCP)','Can you send me her med rec?'],
+ ['us','Carepak',`Here it is:<div class="mr"><div class="mrh"><b>Med rec · Rosa M., 78</b><span>reconciled 12/02 · 10 meds</span></div><ul><li><b>Metoprolol 50 mg</b> twice daily <em class="chg">changed</em></li><li><b>Apixaban 5 mg</b> twice daily <em class="new">new</em></li><li><b>Metformin 500 mg</b> twice daily</li><li><b>Atorvastatin 40 mg</b> at bedtime</li><li class="stop"><b>Lisinopril 10 mg</b> daily <em class="st">stopped</em></li><li class="more">+ 6 more, no conflicts ✓</li></ul></div>`]];
 function trim(box){const used=()=>[...box.children].reduce((h,c)=>h+c.offsetHeight+8,0);while(used()>box.clientHeight&&box.children.length>1)box.firstElementChild.remove()}
-function track(){const r=++run,box=document.getElementById('chat'),wf=[...document.querySelectorAll('#wf li')];box.innerHTML='';wf.forEach(x=>x.className='');wf[0].className='now';let t=800;
- CHAT.forEach(([who,name,txt,step])=>{setTimeout(()=>{if(r!==run)return;const ty=document.createElement('div');ty.className='typing '+(who==='them'?'them':'');ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);trim(box)},t);t+=who==='us'?650:1000;
-  setTimeout(()=>{if(r!==run)return;box.querySelector('.typing')?.remove();const m=document.createElement('div');m.className='msg '+who+(txt.includes('class="mr"')?' wide':'');m.innerHTML=`<small>${name}${who==='us'?'<span class="auto">AUTO</span>':''}</small>${txt}`;box.appendChild(m);trim(box);
-   if(step>=0){wf[step].className='done';if(wf[step+1])wf[step+1].className='now'}},t);t+=txt.includes('class="mr"')?1800:600});}
+function track(){const r=++run,box=document.getElementById('chat');box.innerHTML='';let t=800;
+ CHAT.forEach(([who,name,txt])=>{setTimeout(()=>{if(r!==run)return;const ty=document.createElement('div');ty.className='typing '+(who==='them'?'them':'');ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);trim(box)},t);t+=who==='us'?650:1000;
+  const card=/class="(mr|wfc)"/.test(txt),wf=txt.includes('class="wfc"');
+  setTimeout(()=>{if(r!==run)return;box.querySelector('.typing')?.remove();const m=document.createElement('div');m.className='msg '+who+(card?' wide':'');m.innerHTML=`<small>${name}${who==='us'?'<span class="auto">AUTO</span>':''}</small>${txt}`;box.appendChild(m);trim(box);
+   if(wf){const li=[...m.querySelectorAll('.wfc li')];li[0].className='now';li.forEach((x,k)=>setTimeout(()=>{if(r!==run)return;x.className='done';if(li[k+1])li[k+1].className='now'},700+k*900))}},t);
+  t+=wf?700+6*900+600:card?1800:600});}
 function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('on');i=n;void S[i].offsetWidth;S[i].classList.add('on');t0=performance.now();
  document.getElementById('pg').textContent=`${i+1} / ${S.length}`;S[i].querySelectorAll('[data-count]').forEach(count);
  if(S[i].dataset.n==='sol')track();else run++;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
