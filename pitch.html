@@ -315,6 +315,30 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
 .sn{font-family:var(--display);font-size:20px;color:var(--blue);line-height:1;margin-bottom:4px}
 .st.more{background:var(--blue);border-color:var(--blue);color:#fff}.st.more .sn,.st.more span:last-child{color:#e3f5fd}
 .on .st.more{animation:pulse2 2.4s 3.4s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(3,158,220,.15)}}
+/* aligned pain → benefit */
+.align{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.al{display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(16px);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.on .al{opacity:1;transform:none;transition-delay:calc(.5s + var(--k)*.25s)}
+.alh{display:flex;align-items:center;gap:10px;padding:0 2px 4px;border-bottom:2px solid var(--ink)}
+.alh h3{font-size:21px;margin:0}.alh .ic{width:26px;height:26px}
+.al:first-child .alh{border-bottom-color:var(--blue)}
+.pain2,.gain{border-radius:12px;padding:12px 14px;min-height:108px}
+.pain2{background:#FDF1EF;border:1px solid #F3CFC8}
+.gain{background:var(--wash);border:1px solid #BFE3F4;opacity:0;transform:translateY(-10px);transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.on .gain{opacity:1;transform:none;transition-delay:calc(1.9s + var(--k)*.25s)}
+.pain2 p,.gain p{margin:4px 0 0;font-size:16.5px;line-height:1.4;color:#24343e}
+.pain2 b{color:#B93B30;font-weight:600}.gain b{color:var(--deep);font-weight:600}
+.tag{font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase}.pain2 .tag{color:#B93B30}.gain .tag{color:var(--deep)}
+.arr{text-align:center;font-size:22px;line-height:1;color:var(--blue);opacity:0}
+.on .arr{animation:fadein .3s forwards,nudge 1.6s ease-in-out infinite;animation-delay:calc(1.6s + var(--k)*.25s),calc(2.4s + var(--k)*.25s)}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.al:hover .gain{box-shadow:0 12px 26px rgba(3,158,220,.15)}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pl{font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--deep);margin-right:6px}
+.ch{font-size:16px;font-weight:500;padding:8px 14px;border-radius:20px;border:1px solid #BFE3F4;background:#fff;opacity:0;transition:opacity .4s}
+.on .ch{opacity:1;transition-delay:calc(2.9s + var(--k)*.3s)}
+.ch.last{background:var(--blue);border-color:var(--blue);color:#fff}
+.pa{font-style:normal;color:var(--blue)}
 /* ---------- video player ---------- */
 .slide>*:not(.dots){position:relative;z-index:1}.slide>.foot,.slide>.done{position:absolute}.slide>.toplogo{position:absolute}
 .dots{z-index:0}
@@ -411,21 +435,16 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
   <p class="eyebrow a">The pain point</p>
   <h2 class="a d1" style="max-width:none;font-size:42px">Commercial scripts lose money. <em>Complex patients don't.</em></h2>
   <p class="q2 a d2">How do we get them? <b>Solve their providers' pain.</b></p>
-  <div class="pains">
-    <div class="pn a d2"><svg class="ic"><use href="#i-hosp"/></svg><div><h3>Hospitals</h3><p>Readmitted in 30 days = <b>penalized</b></p></div></div>
-    <div class="pn a d3"><svg class="ic"><use href="#i-clip"/></svg><div><h3>Discharge planners</h3><p>Complex discharges <b>take hours</b></p></div></div>
-    <div class="pn a d4"><svg class="ic"><use href="#i-steth"/></svg><div><h3>Doctors</h3><p>Endless callbacks; <b>pay tied to quality</b></p></div></div>
-  </div>
-  <div class="ladder-wrap">
-    <div class="lhead a d5"><b>We take it off their plate.</b></div>
-    <div class="ladder">
-      <div class="st" style="--k:0;--h:52%"><span class="sn">1</span><b>Meds at discharge</b><span>same day</span></div>
-      <div class="st" style="--k:1;--h:63%"><span class="sn">2</span><b>DME &amp; supplies</b><span>one delivery</span></div>
-      <div class="st" style="--k:2;--h:74%"><span class="sn">3</span><b>Med rec</b><span>one list</span></div>
-      <div class="st" style="--k:3;--h:86%"><span class="sn">4</span><b>CCM</b><span>monthly calls</span></div>
-      <div class="st more" style="--k:4;--h:100%"><span class="sn">5</span><b>Then more</b><span>RPM · BHI · TCM</span></div>
-    </div>
-  </div>
+  <div class="align"><div class="al" style="--k:0"><div class="alh"><svg class="ic"><use href="#i-store"/></svg><h3>Pharmacy</h3></div>
+<div class="pain2"><span class="tag">Pain</span><p>Commercial scripts <b>lose money</b></p></div><div class="arr" aria-hidden="true">↓</div>
+<div class="gain"><span class="tag">We solve</span><p>Complex patients who <b>stay and bill CCM</b></p></div></div><div class="al" style="--k:1"><div class="alh"><svg class="ic"><use href="#i-hosp"/></svg><h3>Hospitals</h3></div>
+<div class="pain2"><span class="tag">Pain</span><p>Readmitted in 30 days = <b>penalized</b></p></div><div class="arr" aria-hidden="true">↓</div>
+<div class="gain"><span class="tag">We solve</span><p>Meds at the bedside, follow-up = <b>fewer readmissions</b></p></div></div><div class="al" style="--k:2"><div class="alh"><svg class="ic"><use href="#i-clip"/></svg><h3>Discharge planners</h3></div>
+<div class="pain2"><span class="tag">Pain</span><p>Complex discharges <b>take hours</b></p></div><div class="arr" aria-hidden="true">↓</div>
+<div class="gain"><span class="tag">We solve</span><p>One call: <b>meds, DME, supplies</b> delivered</p></div></div><div class="al" style="--k:3"><div class="alh"><svg class="ic"><use href="#i-steth"/></svg><h3>Doctors</h3></div>
+<div class="pain2"><span class="tag">Pain</span><p>Endless callbacks; <b>pay tied to quality</b></p></div><div class="arr" aria-hidden="true">↓</div>
+<div class="gain"><span class="tag">We solve</span><p>Med rec + monthly calls = <b>fewer calls, new revenue</b></p></div></div></div>
+  <div class="path"><span class="pl">How it grows</span><span class="ch" style="--k:0">Meds at discharge</span><i class="pa">→</i><span class="ch" style="--k:1">DME &amp; supplies</span><i class="pa">→</i><span class="ch" style="--k:2">Med rec</span><i class="pa">→</i><span class="ch" style="--k:3">CCM</span><i class="pa">→</i><span class="ch last" style="--k:4">Then RPM · BHI · TCM</span></div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Not survive. Thrive.</span></div>
 </section>
 
