@@ -305,6 +305,14 @@ h2 em{font-style:normal;color:var(--blue)}
 @keyframes lit{to{background:var(--blue);border:1px solid var(--blue);color:#fff}}
 .on .rch span.mo{animation:litm .4s forwards;animation-delay:calc(2.2s + 3*1.4s)}@keyframes litm{to{color:var(--blue);border-color:var(--blue)}}
 .rsl p{margin:0;font-size:13px;color:var(--muted)}
+
+.rs4{margin-top:16px;padding:12px 16px;border:1px solid #BFE3F4;border-radius:14px;background:var(--wash)}
+.rs4g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.rs4g>div{background:#fff;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}
+.rs4g b{font-family:var(--display);font-weight:500;font-size:22px;color:var(--blue);line-height:1}
+.rs4g .full{font-size:12.5px;color:var(--muted);margin-top:2px}
+.rs4g .amt{font-family:var(--display);font-size:28px;letter-spacing:-.8px;margin-top:6px;color:var(--ink)}.rs4g .amt small{font-family:var(--body);font-size:12px;color:var(--muted);letter-spacing:0}
+.rs4g .note{font-size:11.5px;color:var(--muted)}
 </style></head><body>
 <div id="stage">
 
@@ -369,11 +377,12 @@ h2 em{font-style:normal;color:var(--blue)}
       <div class="pt a d3"><svg class="ic"><use href="#i-portal"/></svg><div><b>Provider-facing portal</b><p>Doctors and hospital staff see every update live</p></div></div>
       <div class="eq a d4">=</div>
       <div class="pt win a d4"><svg class="ic"><use href="#i-heart"/></svg><div><b>Complex patients come to us</b><p>No callbacks, fewer readmissions</p></div></div>
-      <div class="rs3 a d5">
-        <div class="mw"><svg viewBox="0 0 170 170" aria-hidden="true"><g class="mwr"><circle cx="85.0" cy="85.0" r="62" fill="none" stroke="#BFE3F4" stroke-width="8"/><circle cx="85.0" cy="23.0" r="8" fill="#fff" stroke="#039EDC" stroke-width="2"/><circle cx="144.0" cy="65.8" r="8" fill="#fff" stroke="#039EDC" stroke-width="2"/><circle cx="121.4" cy="135.2" r="8" fill="#fff" stroke="#039EDC" stroke-width="2"/><circle cx="48.6" cy="135.2" r="8" fill="#fff" stroke="#039EDC" stroke-width="2"/><circle cx="26.0" cy="65.8" r="8" fill="#fff" stroke="#039EDC" stroke-width="2"/></g></svg><i class="mwd"></i><span>flywheel</span></div>
-        <div class="rsl"><div class="rsh">Added revenue streams</div>
-          <div class="rch"><span style="--k:0">+ CCM</span><span style="--k:1">+ DME</span><span style="--k:2">+ RPM · BHI · TCM</span><span class="mo" style="--k:3">+ More</span></div>
-          <p>Each turn of the flywheel adds a new stream for the same complex patients.</p></div>
+      <div class="rs4 a d5">
+        <div class="rsh">Added revenue from the same complex patients</div>
+        <div class="rs4g">
+          <div><b>CCM</b><span class="full">Chronic care management</span><span class="amt">$<span class="num" data-count="60.49" data-dec="2">0</span><small> / patient / month</small></span><span class="note">≈ $726 a year · Medicare 2025 national rate</span></div>
+          <div><b>DME</b><span class="full">Durable medical equipment</span><span class="amt">$<span class="num" data-count="9.1" data-dec="1">0</span>B<small> / year, Medicare</small></span><span class="note">Walkers, glucose meters, supplies · MedPAC</span></div>
+        </div>
       </div>
     </div>
     <div class="live a d3">
@@ -381,7 +390,7 @@ h2 em{font-style:normal;color:var(--blue)}
       <div class="pbody" id="chat"></div>
     </div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Works alongside the pharmacy's current system</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>CCM: CPT 99490, 2025 Medicare non-facility rate · DME: MedPAC Payment Basics</span></div>
 </section>
 
 <!-- 3 · customers, relationships, partners, channels -->
