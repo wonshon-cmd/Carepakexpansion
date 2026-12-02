@@ -38,9 +38,9 @@ h2 em{font-style:normal;color:var(--blue)}
 .bn{font-family:var(--display);font-size:76px;letter-spacing:-3px;line-height:1}.bn.hi{color:var(--blue)}
 .arrow{width:70px;height:30px;fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sub{font-size:14px;line-height:1.45;color:#33434d;margin:6px 0 0}
-.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:22px}
-.rgrid div{display:flex;flex-direction:column}.rn{font-family:var(--display);font-size:38px;letter-spacing:-1px;color:var(--red);line-height:1.1}.rgrid div>span:last-child{font-size:12.5px;color:var(--muted)}
-.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.rgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+.rgrid div{display:flex;align-items:baseline;gap:12px}.rn{font-family:var(--display);font-size:38px;letter-spacing:-1px;color:var(--red);line-height:1.1}.rgrid div>span:last-child{font-size:12.5px;color:var(--muted)}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
 .pains div{background:var(--redwash);border:1px solid #F3CFC8;border-radius:12px;padding:14px 16px}
 .pains b{display:block;font-size:17px;color:#B93B30}.pains span{font-size:15px;color:#33434d}
 /* 2 */
@@ -113,14 +113,34 @@ h2 em{font-style:normal;color:var(--blue)}
 .on .fl.win{animation:pulse2 2.4s 3.4s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(3,158,220,.15)}}
 .fa{text-align:center;color:var(--blue);font-size:18px;line-height:1;opacity:0;transition:opacity .4s}
 .on .fa{opacity:1;transition-delay:calc(.8s + var(--k)*.7s)}
+
+.pill2{display:flex;flex-direction:column;gap:6px}
+.pill2 .pt{align-items:center;margin:0}
+.ic{width:34px;height:34px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.on .pt:first-child .ic{animation:spin 6s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.pt .ic{transform-box:fill-box;transform-origin:center}
+.plus,.eq{text-align:center;font-family:var(--display);font-size:28px;line-height:1;color:var(--blue)}
+.pt.win{background:var(--blue);border-color:var(--blue);color:#fff}.pt.win p{color:#e3f5fd}.pt.win .ic{stroke:#fff}
+.on .pt.win{animation:up .7s .85s cubic-bezier(.2,.7,.2,1) forwards,pulse2 2.4s 2.5s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(3,158,220,.15)}}
+.live{display:flex;flex-direction:column;height:430px}
+.pbody{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.msg{max-width:86%;padding:9px 13px;border-radius:14px;font-size:14.5px;line-height:1.4;animation:msg .35s ease both}
+.msg small{display:block;font-size:11px;font-weight:600;margin-bottom:2px;opacity:.8}
+.msg.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.us{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg .auto{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.8px;background:rgba(255,255,255,.22);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+@keyframes msg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-end;background:var(--blue);border-radius:14px;padding:11px 14px;display:flex;gap:4px}.typing.them{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+.typing i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:blink 1s infinite}.typing.them i{background:var(--muted)}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes blink{50%{opacity:1}}
 </style></head><body>
 <div id="stage">
 
 <!-- 1 · pain points -->
 <section class="slide" data-n="pain">
   <p class="eyebrow a">1 · The pain points we solve</p>
-  <h2 class="a d1">Pharmacies need to survive. <em>Providers can't keep up with complex patients.</em></h2>
-  <div class="p1">
+  <h2 class="a d1" style="font-size:32px">Pharmacies need to survive. Providers can't keep up with complex patients.<br><em>But pharmacies need those complex patients to survive.</em></h2>
+  <div class="p1" style="margin-top:20px">
     <div class="card a d2">
       <div class="ch"><b>Pharmacy margins keep shrinking</b><span>Gross margin, independent pharmacies</span></div>
       <svg class="mchart" viewBox="0 0 360 150" aria-label="Gross margin fell from 24.0% in 2010 to 18.2% in 2024">
@@ -134,14 +154,13 @@ h2 em{font-style:normal;color:var(--blue)}
       <p class="q">"The software is slow. <b>But that's not the issue.</b> It's the thinning margin." <span>Pharmacy owner</span></p>
     </div>
     <div class="card a d3">
-      <div class="ch"><b>Commercial scripts lose money</b><span>Complex patients are where the value is</span></div>
+      <div class="ch"><b>Complex patients hold the value</b><span>Commercial scripts lose money</span></div>
       <div class="big2"><span class="bn"><span class="num" data-count="5">0</span>%</span><svg class="arrow" viewBox="0 0 80 30"><path d="M4 15H70M58 5l12 10-12 10"/></svg><span class="bn hi"><span class="num" data-count="50">0</span>%</span></div>
-      <p class="sub">5% of patients drive 50% of U.S. health spending: 10+ medications, many doctors, frequent hospital stays.</p>
+      <p class="sub">of patients drive 50% of U.S. health spending</p>
     </div>
     <div class="card a d4">
       <div class="ch"><b>Readmissions cost everyone</b><span>Medicare, 30 days after discharge</span></div>
       <div class="rgrid">
-        <div><span class="rn"><span class="num" data-count="17">0</span>%</span><span>readmitted</span></div>
         <div><span class="rn"><span class="num" data-count="80">0</span>%</span><span>of hospitals penalized</span></div>
         <div><span class="rn">$<span class="num" data-count="15200">0</span></span><span>per readmission</span></div>
         <div><span class="rn">$<span class="num" data-count="17">0</span>B+</span><span>Medicare a year</span></div>
@@ -149,10 +168,9 @@ h2 em{font-style:normal;color:var(--blue)}
     </div>
   </div>
   <div class="pains a d5">
-    <div><b>Hospitals</b><span>Penalized for readmissions</span></div>
-    <div><b>Discharge teams</b><span>One complex patient takes hours</span></div>
+    <div><b>Independent pharmacies</b><span>Thinning margins</span></div>
+    <div><b>Hospitals &amp; discharge teams</b><span>Readmission penalties; complex discharges take hours</span></div>
     <div><b>Doctors</b><span>Endless callbacks; pay tied to quality</span></div>
-    <div><b>Technicians</b><span>"Fixing issues that already happened"</span></div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>NCPA Digest (as reported); Drug Channels; AHRQ; AHRQ HCUP; CMS HRRP FY2027</span></div>
 </section>
@@ -160,30 +178,21 @@ h2 em{font-style:normal;color:var(--blue)}
 <!-- 2 · solution -->
 <section class="slide" data-n="sol">
   <p class="eyebrow a">2 · Our solution</p>
-  <h2 class="a d1">We don't replace their software. <em>We add what wins them complex patients.</em></h2>
+  <h2 class="a d1">Automated workflow + provider portal. <em>Their pain, solved.</em></h2>
   <div class="s2">
-    <div class="flow2">
-      <div class="fl" style="--k:0"><span class="n">1</span><div><b>Add CarepakOS next to their current system</b><p>No switching, nothing to relearn. Switching core software slows adoption, so we add on and pay off from day one.</p></div></div>
-      <div class="fa" style="--k:0">↓</div>
-      <div class="fl" style="--k:1"><span class="n">2</span><div><b>The provider portal solves their pain right away</b><p>Hospitals, discharge planners and doctors log in to one place: send the discharge, we handle meds, DME, supplies and med rec.</p></div></div>
-      <div class="fa" style="--k:1">↓</div>
-      <div class="fl" style="--k:2"><span class="n">3</span><div><b>At discharge, meds are delivered</b><p>To the bedside before they go home. Their pain is solved: no callbacks, fewer readmissions.</p></div></div>
-      <div class="fa" style="--k:2">↓</div>
-      <div class="fl win" style="--k:3"><span class="n">4</span><div><b>We get the medically complex patients</b><p>They stay with the pharmacy every month: packets, CCM, DME.</p></div></div>
+    <div class="pill2">
+      <div class="pt a d2"><svg class="ic"><use href="#i-gear"/></svg><div><b>Automated pharmacy workflow</b><p>Fills, packages and bills by itself</p></div></div>
+      <div class="plus a d3">+</div>
+      <div class="pt a d3"><svg class="ic"><use href="#i-portal"/></svg><div><b>Provider-facing portal</b><p>Doctors and hospital staff see every update live</p></div></div>
+      <div class="eq a d4">=</div>
+      <div class="pt win a d4"><svg class="ic"><use href="#i-heart"/></svg><div><b>Complex patients come to us</b><p>No callbacks, fewer readmissions</p></div></div>
     </div>
     <div class="live a d3">
-      <div class="lh"><span class="pdot"></span><div><b>Discharge · Rosa M., 78</b><span>Goes home at 2 pm · illustrative</span></div></div>
-      <ol id="steps">
-        <li><i></i><div><b>Order received</b><span>Discharge med list pulled in</span></div><em></em></li>
-        <li><i></i><div><b>Insurance + prior auth</b><span>Checked and approved</span></div><em></em></li>
-        <li><i></i><div><b>Filled &amp; packaged</b><span>By dose time</span></div><em></em></li>
-        <li><i></i><div><b>DME added</b><span>Walker, glucose meter</span></div><em></em></li>
-        <li><i></i><div><b>Delivered to the bedside</b><span>Nurse signed</span></div><em></em></li>
-        <li><i></i><div><b>CCM call booked</b><span>Monthly, billable</span></div><em></em></li>
-      </ol>
+      <div class="lh"><span class="pdot"></span><div><b>Provider portal · Rosa M., 78</b><span>Auto-updates · illustrative</span></div></div>
+      <div class="pbody" id="chat"></div>
     </div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Add-on, not a replacement</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Works alongside the pharmacy's current system</span></div>
 </section>
 
 <!-- 3 · customers, relationships, partners, channels -->
@@ -192,24 +201,24 @@ h2 em{font-style:normal;color:var(--blue)}
   <h2 class="a d1">Pharmacies pay. <em>Providers send the patients.</em></h2>
   <div class="bm4">
     <div class="bm a d2"><h3>Customer segments</h3><ul>
-      <li><b>Buyer:</b> independent pharmacies (~19,000 in the U.S.)</li>
+      <li><b>Buyer:</b> independent pharmacies (~19,000)</li>
       <li><b>Patients:</b> Medicare, medically complex</li>
-      <li><b>Value partners:</b> doctors, hospitals, ACOs, home health</li>
+      <li><b>Partners:</b> doctors, hospitals, ACOs</li>
       <li class="no"><b>Not:</b> commercial walk-ins</li></ul></div>
     <div class="bm a d3"><h3>Customer relationships</h3><ul>
-      <li><b>Done for you:</b> we run the programs, the owner approves</li>
-      <li>Embedded with partner doctors and discharge teams</li>
-      <li><b>Network membership:</b> success manager, playbook, Carepak brand</li></ul></div>
+      <li><b>Done for you:</b> owner only approves</li>
+      <li>Embedded with discharge teams</li>
+      <li><b>Network membership</b></li></ul></div>
     <div class="bm a d4"><h3>Key partners</h3><ul>
-      <li><b>Physician practices</b> (bill CCM, RPM, BHI, TCM)</li>
-      <li><b>Hospitals, health systems, ACOs</b> (discharge, readmissions)</li>
-      <li>Home health, visiting physicians</li>
-      <li>Partner pharmacies, DME suppliers, couriers, e-Rx</li></ul></div>
+      <li><b>Physician practices</b> (bill CCM)</li>
+      <li><b>Hospitals, ACOs</b></li>
+      <li>Home health</li>
+      <li>DME suppliers, couriers</li></ul></div>
     <div class="bm a d5"><h3>Channels</h3><ul>
       <li>Founder-led sales to independent owners</li>
-      <li>Discharge planners, hospitalists, ACO care managers refer patients</li>
-      <li>Physician practices and home health</li>
-      <li>Network referrals to the nearest Carepak pharmacy</li></ul></div>
+      <li>Discharge planners refer patients</li>
+      <li>Doctors and home health</li>
+      <li>Network referrals</li></ul></div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>From 10 customer interviews</span></div>
 </section>
@@ -220,19 +229,19 @@ h2 em{font-style:normal;color:var(--blue)}
   <h2 class="a d1">Every pain gets an answer. <em>We do the work.</em></h2>
   <div class="vp">
     <div class="vpt a d2"><div class="vh">Value proposition</div>
-      <div class="vr"><b>Pharmacies</b><span class="pn">Thin margins</span><span class="ar">→</span><span class="gn">Profitable complex patients + clinical and DME revenue, free software</span></div>
-      <div class="vr"><b>Hospitals</b><span class="pn">Readmission penalties</span><span class="ar">→</span><span class="gn">Meds at the bedside, follow-up, fewer readmissions</span></div>
-      <div class="vr"><b>Discharge teams</b><span class="pn">Hours per patient</span><span class="ar">→</span><span class="gn">One call: meds, DME, supplies delivered</span></div>
-      <div class="vr"><b>Doctors</b><span class="pn">Endless callbacks</span><span class="ar">→</span><span class="gn">Med rec + monthly calls, new billing with no extra staff</span></div>
-      <div class="vr"><b>Patients</b><span class="pn">Gaps and stock-outs</span><span class="ar">→</span><span class="gn">Meds packaged, delivered, covered, on time</span></div>
+      <div class="vr"><b>Pharmacies</b><span class="pn">Thin margins</span><span class="ar">→</span><span class="gn">Complex patients + new revenue</span></div>
+      <div class="vr"><b>Hospitals</b><span class="pn">Readmission penalties</span><span class="ar">→</span><span class="gn">Fewer readmissions</span></div>
+      <div class="vr"><b>Discharge teams</b><span class="pn">Hours per patient</span><span class="ar">→</span><span class="gn">One call, all delivered</span></div>
+      <div class="vr"><b>Doctors</b><span class="pn">Endless callbacks</span><span class="ar">→</span><span class="gn">Fewer calls, new billing</span></div>
+      <div class="vr"><b>Patients</b><span class="pn">Gaps and stock-outs</span><span class="ar">→</span><span class="gn">Meds on time, at home</span></div>
     </div>
     <div class="ka a d3"><div class="vh">Key activities</div>
       <ol>
-        <li>Run clinical programs (CCM, RPM, BHI, TCM) for pharmacies</li>
+        <li>Run CCM, RPM, BHI, TCM</li>
         <li>Bedside discharge delivery</li>
-        <li>Prior auths, NDC switching, billing, ClaimGuard</li>
-        <li>DME fulfillment, inventory exchange</li>
-        <li>Onboard pharmacies to the Carepak model</li>
+        <li>Prior auths and billing</li>
+        <li>DME fulfillment</li>
+        <li>Onboard pharmacies</li>
       </ol>
     </div>
   </div>
@@ -271,6 +280,11 @@ h2 em{font-style:normal;color:var(--blue)}
 </section>
 
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/><circle cx="12" cy="12" r="6.5"/></symbol>
+  <symbol id="i-portal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M12 7.5v6M9 10.5h6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+</svg>
 <div class="vbar" id="vbar">
   <button id="play" class="vbtn" aria-label="Play">▶</button>
   <button id="prev" class="vbtn sm" aria-label="Previous slide">⏮</button>
@@ -287,9 +301,18 @@ function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);st.style.transf
 addEventListener('resize',fit);fit();
 function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),s0=performance.now(),dur=1400,delay=900;el.textContent=(0).toFixed(dec);
  const step=t=>{const p=Math.min(1,(t-s0-delay)/dur);if(p<0)return requestAnimationFrame(step);const e=1-Math.pow(1-p,3);el.textContent=to>=1000?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-let run=0;const STEPS=['9:06','11:40','12:20','12:35','1:35 pm','Mon'];
-function track(){const r=++run,li=[...document.querySelectorAll('#steps li')];li.forEach(x=>{x.className='';x.querySelector('em').textContent=''});li[0].className='now';
- STEPS.forEach((tm,k)=>setTimeout(()=>{if(r!==run)return;li[k].className='done';li[k].querySelector('em').textContent=tm;if(li[k+1])li[k+1].className='now'},1400+k*1300))}
+let run=0;
+const CHAT=[['them','Discharge planner','Rosa M. goes home at 2 pm. Discharge list sent.'],
+ ['us','Carepak','Received. Insurance checked ✓'],
+ ['them','Hospitalist','Change metoprolol to 50 mg twice daily.'],
+ ['us','Carepak','Med change applied. Repackaged ✓'],
+ ['us','Carepak','Will deliver to room 412 by 1:30 pm.'],
+ ['us','Carepak','Delivered ✓ Nurse signed.'],
+ ['us','Carepak','Monthly follow-up booked.']];
+function trim(box){const used=()=>[...box.children].reduce((h,c)=>h+c.offsetHeight+8,0);while(used()>box.clientHeight&&box.children.length>1)box.firstElementChild.remove()}
+function track(){const r=++run,box=document.getElementById('chat');box.innerHTML='';let t=800;
+ CHAT.forEach(([who,name,txt])=>{setTimeout(()=>{if(r!==run)return;const ty=document.createElement('div');ty.className='typing '+(who==='them'?'them':'');ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);trim(box)},t);t+=who==='us'?650:1000;
+  setTimeout(()=>{if(r!==run)return;box.querySelector('.typing')?.remove();const m=document.createElement('div');m.className='msg '+who;m.innerHTML=`<small>${name}${who==='us'?'<span class="auto">AUTO</span>':''}</small>${txt}`;box.appendChild(m);trim(box)},t);t+=550});}
 function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('on');i=n;void S[i].offsetWidth;S[i].classList.add('on');t0=performance.now();
  document.getElementById('pg').textContent=`${i+1} / ${S.length}`;S[i].querySelectorAll('[data-count]').forEach(count);
  if(S[i].dataset.n==='sol')track();else run++;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
