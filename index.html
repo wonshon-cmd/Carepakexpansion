@@ -344,6 +344,36 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
 .on .rs2{opacity:1;transform:none;transition-delay:calc(2.6s + var(--k)*.25s)}
 .rn2{display:block;font-family:var(--display);font-size:32px;letter-spacing:-.8px;color:#D2483D;line-height:1.1}
 .rl2{font-size:13px;color:var(--muted);line-height:1.35}
+/* CCM then DME */
+.cd{display:grid;grid-template-columns:1fr 90px 1fr;gap:16px;align-items:stretch;margin-top:36px}
+.cdc{position:relative;border:1px solid var(--line);border-radius:18px;padding:26px 28px;background:#fff;transition:transform .25s,box-shadow .25s}
+.cdc:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(20,35,45,.08)}
+.cdn{position:absolute;right:24px;top:18px;font-family:var(--display);font-size:56px;color:var(--wash);-webkit-text-stroke:1.5px #9fcfe6;line-height:1}
+.ic.big{width:44px;height:44px}
+.cdc h3{font-size:40px;letter-spacing:-1px;margin:14px 0 8px;color:var(--blue)}
+.cdc p{font-size:18px;line-height:1.45;margin:0;color:#33434d;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{font-size:13.5px;padding:5px 12px;border-radius:16px;background:var(--wash);color:var(--deep);font-weight:600}
+.cdar{display:flex;align-items:center;justify-content:center}.cdar svg{width:80px;height:40px;fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.on .cdar path{stroke-dasharray:120;stroke-dashoffset:120;animation:draw 1s .6s ease forwards}
+.cdnote{font-size:20px;color:#33434d;margin-top:30px}.cdnote b{color:var(--ink);font-weight:600}
+/* flywheel */
+.fw-wrap{display:grid;grid-template-columns:500px 1fr;gap:50px;align-items:center;margin-top:6px}
+.fw{position:relative;width:500px;height:500px;margin-top:-6px}
+.fwring{position:absolute;inset:0;width:100%;height:100%}
+.fwring circle{fill:none;stroke:#BFE3F4;stroke-width:14}
+.fwarrows path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.on .fwring{animation:spin 30s linear infinite}
+.fwhub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 14px 34px rgba(3,158,220,.15)}
+.fwhub .logo{font-size:30px}.fwhub>span{font-size:12.5px;color:var(--muted)}
+.on .fwhub{animation:pulse3 3s 1s ease-in-out infinite}@keyframes pulse3{50%{box-shadow:0 0 0 14px rgba(3,158,220,.08),0 14px 34px rgba(3,158,220,.15)}}
+.fwn{position:absolute;transform:translate(-50%,-50%) scale(.6);width:150px;padding:9px 10px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.25;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px rgba(20,35,45,.07);opacity:0;transition:all .5s cubic-bezier(.3,1.4,.5,1)}
+.fwn span{display:block;font-family:var(--display);font-size:18px;color:var(--blue);font-weight:500}
+.on .fwn{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:calc(.5s + var(--k)*.3s)}
+.on .fwn.lit{border-color:var(--blue);background:var(--wash);transform:translate(-50%,-50%) scale(1.1);box-shadow:0 10px 26px rgba(3,158,220,.25);transition-delay:0s}
+.fwdot{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px rgba(3,158,220,.8);opacity:0}
+.on .fwdot{opacity:1;animation:orbit 6s 2.4s linear infinite}
+@keyframes orbit{from{transform:rotate(-90deg) translateX(190px)}to{transform:rotate(270deg) translateX(190px)}}
+.fwside{display:flex;flex-direction:column;gap:14px}
 /* ---------- video player ---------- */
 .slide>*:not(.dots){position:relative;z-index:1}.slide>.foot,.slide>.done{position:absolute}.slide>.toplogo{position:absolute}
 .dots{z-index:0}
@@ -477,6 +507,19 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>AHRQ HCUP (17%, 2020; $15,200, 2018); CMS HRRP FY2027 (80%); AHRQ ($17B)</span></div>
 </section>
 
+<!-- CCM then DME -->
+<section class="slide" data-n="ccm">
+  <p class="eyebrow a">Once they're with us</p>
+  <h2 class="a d1" style="max-width:none;font-size:42px">First CCM. <em>Then everything else they need.</em></h2>
+  <div class="cd">
+    <div class="cdc a d2"><span class="cdn">1</span><svg class="ic big"><use href="#i-phone"/></svg><h3>CCM</h3><p>Chronic care management is built for complex patients. We make the monthly call, the doctor bills it.</p><div class="chips"><span>2+ chronic conditions</span><span>monthly</span><span>billable</span></div></div>
+    <div class="cdar a d3" aria-hidden="true"><svg viewBox="0 0 80 40"><path d="M4 20H70M56 8l14 12-14 12"/></svg></div>
+    <div class="cdc a d4"><span class="cdn">2</span><svg class="ic big"><use href="#i-box"/></svg><h3>DME</h3><p>Complex patients use medical equipment and supplies. We deliver those too, in the same visit.</p><div class="chips"><span>walkers</span><span>glucose meters</span><span>supplies</span></div></div>
+  </div>
+  <p class="cdnote a d5">Same patient, same monthly conversation, <b>more of what they need from one place.</b></p>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Done for you · aligned with providers</span></div>
+</section>
+
 <!-- funnel -->
 <section class="slide" data-n="fun">
   <p class="eyebrow a">How pharmacies thrive · the patient funnel</p>
@@ -596,6 +639,26 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>All figures are assumptions to test; Medicare rates approximate</span></div>
 </section>
 
+<!-- flywheel -->
+<section class="slide" data-n="fly">
+  <p class="eyebrow a">The flywheel</p>
+  <h2 class="a d1" style="max-width:none;font-size:42px">Every turn makes the next one easier. <em>Not survive. Thrive.</em></h2>
+  <div class="fw-wrap">
+    <div class="fw a d2">
+      <svg class="fwring" viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="190"/><g class="fwarrows"><path d="M336.0 79.5l9 6-9 6" transform="rotate(120.0 345.0 85.5)"/><path d="M431.0 244.0l9 6-9 6" transform="rotate(180.0 440.0 250.0)"/><path d="M336.0 408.5l9 6-9 6" transform="rotate(240.0 345.0 414.5)"/><path d="M146.0 408.5l9 6-9 6" transform="rotate(300.0 155.0 414.5)"/><path d="M51.0 244.0l9 6-9 6" transform="rotate(360.0 60.0 250.0)"/><path d="M146.0 79.5l9 6-9 6" transform="rotate(420.0 155.0 85.5)"/></g></svg>
+      <div class="fwhub"><div class="logo"><span class="par">(</span>Carepak<span class="par">)</span></div><span>Pharmacy, Redesigned</span></div>
+      <div class="fwn" style="left:50.00%;top:12.00%;--k:0"><span>1</span>Solve providers’ pain</div><div class="fwn" style="left:82.91%;top:31.00%;--k:1"><span>2</span>Complex patients referred</div><div class="fwn" style="left:82.91%;top:69.00%;--k:2"><span>3</span>Packaged, delivered, reconciled</div><div class="fwn" style="left:50.00%;top:88.00%;--k:3"><span>4</span>CCM + DME revenue</div><div class="fwn" style="left:17.09%;top:69.00%;--k:4"><span>5</span>Fewer readmissions</div><div class="fwn" style="left:17.09%;top:31.00%;--k:5"><span>6</span>Providers send more</div>
+      <i class="fwdot"></i>
+    </div>
+    <div class="fwside">
+      <div class="get a d3"><h3>Pharmacies</h3><p>Loyal, profitable complex patients and new clinical revenue.</p></div>
+      <div class="get a d4"><h3>Providers</h3><p>Fewer readmissions and callbacks, one place to send patients.</p></div>
+      <div class="get a d5"><h3>Patients</h3><p>Meds packaged, delivered and checked every month.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>OIDD 6140 · Concept Pitch</span></div>
+</section>
+
 </div>
 <div class="vbar" id="vbar">
   <button id="play" class="vbtn" aria-label="Play">▶</button>
@@ -704,7 +767,7 @@ function draw(){for(const N of NETS){if(!N.sl.classList.contains('on'))continue;
  requestAnimationFrame(draw)}
 draw();
 // ---------- video player ----------
-const DUR={erx:26000,chat:19000,os:13000,fb:10000};let playing=false,t0=performance.now();
+const DUR={erx:26000,chat:19000,os:13000,fb:10000,fly:14000};let playing=false,t0=performance.now();
 const tl=document.getElementById('tl');S.forEach((s,k)=>{const b=document.createElement('b');b.title=`Slide ${k+1}`;b.innerHTML='<i></i>';b.onclick=e=>{e.stopPropagation();go(k)};tl.appendChild(b)});
 const dur=k=>DUR[S[k].dataset.n]||8000;
 function tick(){const segs=[...tl.children];segs.forEach((b,k)=>{b.firstChild.style.width=k<i?'100%':k>i?'0':Math.min(100,(performance.now()-t0)/dur(i)*100)+'%'});
@@ -720,6 +783,8 @@ document.getElementById('again').onclick=e=>{e.stopPropagation();go(i)};
 document.getElementById('fs').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
 const vb=document.getElementById('vbar');let idleT;function wake(){vb.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>vb.classList.add('idle'),2500)}
 addEventListener('mousemove',wake);wake();
+// flywheel: light the step the dot is passing
+setInterval(()=>{const sl=document.querySelector('.slide[data-n="fly"]');if(!sl||!sl.classList.contains('on'))return;const n=[...sl.querySelectorAll('.fwn')];const t=(performance.now()-t0-2400)/6000;if(t<0)return;const k=Math.floor(((t%1)*6+.5))%6;n.forEach((x,j)=>x.classList.toggle('lit',j===k))},120);
 // Venn: hover a circle to focus it
 const VT={c1:'5% of patients drive 50% of spending',c2:'CCM, BHI and RPM pay doctors for care between visits',c3:'A packaging pharmacy already talks to them every month'};
 const venn=document.querySelector('.venn'),vh=document.getElementById('vhint');
