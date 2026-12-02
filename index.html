@@ -71,7 +71,7 @@ h2 em{font-style:normal;color:var(--blue)}
 .bm ul{margin:0;padding-left:18px}.bm li{font-size:15.5px;line-height:1.4;margin-bottom:6px;color:#24343e}.bm li b{color:var(--ink);font-weight:600}
 .bm li.no{color:var(--muted)}.bm:first-child{background:var(--wash);border-color:#BFE3F4}
 /* 4 */
-.vp{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:22px}
+.vp{display:grid;grid-template-columns:1fr 400px;gap:36px;margin-top:22px;align-items:start}
 .vr{display:grid;grid-template-columns:140px 180px 22px 1fr;align-items:center;gap:10px;padding:15px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;background:#fff;font-size:16px}
 .vr b{font-size:17px}.vr .pn{color:#B93B30;font-weight:600;background:var(--redwash);border-radius:8px;padding:4px 8px}
 .vr .ar{color:var(--blue);font-size:18px;text-align:center}.vr .gn{color:#24343e}
@@ -150,7 +150,7 @@ h2 em{font-style:normal;color:var(--blue)}
 .on .fwn.lit{border-color:var(--blue);background:var(--wash);transform:translate(-50%,-50%) scale(1.1);box-shadow:0 10px 26px rgba(3,158,220,.25);transition-delay:0s}
 .fwdot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px rgba(3,158,220,.8);opacity:0;z-index:2}
 .on .fwdot{opacity:1;animation:orbit 12s 2.4s linear infinite}
-@keyframes orbit{from{transform:rotate(-90deg) translateX(196px)}to{transform:rotate(270deg) translateX(196px)}}
+@keyframes orbit{from{transform:rotate(-90deg) translateX(160px)}to{transform:rotate(270deg) translateX(160px)}}
 
 .q2k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .q2k div{background:var(--wash);border-radius:12px;padding:10px 14px}
@@ -167,6 +167,30 @@ h2 em{font-style:normal;color:var(--blue)}
 
 .added{font-style:normal;font-family:var(--display);font-size:17px;color:#fff;background:var(--blue);border-radius:14px;padding:3px 12px;margin-top:4px;opacity:0;transform:scale(.6);transition:all .45s cubic-bezier(.3,1.5,.5,1);white-space:nowrap}
 .added.show{opacity:1;transform:none}
+
+.kw{position:relative;width:400px;height:400px}
+.kring{position:absolute;inset:0;width:100%;height:100%}
+.kring circle{fill:none;stroke:#BFE3F4;stroke-width:12}
+.on .kring{animation:spin 40s linear infinite}
+.khub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;height:150px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 14px 34px rgba(3,158,220,.15)}
+.khub .logo{font-size:26px}.khub>span{font-size:12px;color:var(--muted)}
+.kwn{position:absolute;transform:translate(-50%,-50%) scale(.6);width:170px;padding:10px 12px;text-align:center;font-size:16px;font-weight:600;line-height:1.25;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 20px rgba(20,35,45,.07);opacity:0;transition:all .5s cubic-bezier(.3,1.4,.5,1)}
+.kwn span{display:block;font-family:var(--display);font-size:22px;color:var(--blue);font-weight:500}
+.on .kwn{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:calc(.9s + var(--k)*.3s)}
+
+.who4{display:grid;grid-template-columns:1fr 430px;gap:30px;margin-top:14px;align-items:start}
+.who4 .vpt .vr{grid-template-columns:120px 150px 18px 1fr;padding:12px 14px;font-size:14.5px}
+.who4 .vpt .vr b{font-size:15.5px}
+.fwcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fwcol .fw{width:430px;height:430px}
+.fwcol .fwhub{width:150px;height:150px}.fwcol .fwhub .logo{font-size:26px}
+.fwcol .fwn{width:128px;font-size:13px;padding:7px 8px}.fwcol .fwn span{font-size:17px}
+.chipsrow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.ch2{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:12px;border:1px dashed #BFE3F4;color:#9fcfe6;transition:all .4s}
+.ch2.in{background:var(--blue);border:1px solid var(--blue);color:#fff}
+.bm4s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bm4s .bm{padding:14px 16px;min-height:0}.bm4s .bm li{font-size:15px;margin-bottom:4px}
+.vp .kwrap{justify-self:end}
 </style></head><body>
 <div id="stage">
 
@@ -238,36 +262,44 @@ h2 em{font-style:normal;color:var(--blue)}
 <section class="slide" data-n="who">
   <p class="eyebrow a">3 · Business model · who</p>
   <h2 class="a d1">Pharmacies solve providers' pain. <em>Providers send the patients.</em></h2>
-  <div class="who3">
-    <div class="fw a d2" aria-label="Flywheel: software frees our time, doctors use our system, their pain solved, complex patients referred, packaged and delivered, providers send more">
-      <svg class="fwring" viewBox="0 0 520 520" aria-hidden="true"><circle cx="260.0" cy="260.0" r="196"/><g class="fwarrows"><path d="M349.0 84.3l9 6-9 6" transform="rotate(120.0 358.0 90.3)"/><path d="M447.0 254.0l9 6-9 6" transform="rotate(180.0 456.0 260.0)"/><path d="M349.0 423.7l9 6-9 6" transform="rotate(240.0 358.0 429.7)"/><path d="M153.0 423.7l9 6-9 6" transform="rotate(300.0 162.0 429.7)"/><path d="M55.0 254.0l9 6-9 6" transform="rotate(360.0 64.0 260.0)"/><path d="M153.0 84.3l9 6-9 6" transform="rotate(420.0 162.0 90.3)"/></g></svg>
-      <div class="fwhub"><div class="logo"><span class="par">(</span>Carepak<span class="par">)</span></div><span>the flywheel</span><b class="laps" id="laps">turn 1</b><em class="added" id="added"></em></div>
-      <div class="fwn" style="left:50.00%;top:12.31%;--k:0"><span>1</span>Software frees our time</div><div class="fwn" style="left:82.64%;top:31.15%;--k:1"><span>2</span>Doctors use our system</div><div class="fwn" style="left:82.64%;top:68.85%;--k:2"><span>3</span>Their pain, solved</div><div class="fwn" style="left:50.00%;top:87.69%;--k:3"><span>4</span>Complex patients referred</div><div class="fwn" style="left:17.36%;top:68.85%;--k:4"><span>5</span>Packaged, delivered</div><div class="fwn" style="left:17.36%;top:31.15%;--k:5"><span>6</span>Providers send more</div>
-      <i class="fwdot"></i>
-    </div>
-    </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Pharmacies solve providers' pain · providers refer</span></div>
-</section>
-
-<!-- 4 · value prop + key activities -->
-<section class="slide" data-n="what">
-  <p class="eyebrow a">4 · Business model · what</p>
-  <h2 class="a d1">Every pain gets an answer. <em>We do the work.</em></h2>
-  <div class="vp">
+  <div class="who4">
     <div class="vpt a d2"><div class="vh">Value proposition</div>
       <div class="vr"><b>Pharmacies</b><span class="pn">Thin margins</span><span class="ar">→</span><span class="gn">Complex patients + new revenue</span></div>
       <div class="vr"><b>Hospitals</b><span class="pn">Readmission penalties</span><span class="ar">→</span><span class="gn">Fewer readmissions</span></div>
       <div class="vr"><b>Discharge teams</b><span class="pn">Hours per patient</span><span class="ar">→</span><span class="gn">One call, all delivered</span></div>
       <div class="vr"><b>Doctors</b><span class="pn">Endless callbacks</span><span class="ar">→</span><span class="gn">Fewer calls, new billing</span></div>
     </div>
-    <div class="ka a d3"><div class="vh">Key activities</div>
-      <ol>
-        <li>Run CCM, RPM, BHI, TCM</li>
-        <li>Bedside discharge delivery</li>
-        <li>Prior auths and billing</li>
-        <li>DME fulfillment</li>
-        <li>Onboard pharmacies</li>
-      </ol>
+    <div class="fwcol">
+      <div class="fw a d2" aria-label="Flywheel: software frees our time, doctors use our system, their pain solved, complex patients referred, providers send more">
+        <svg class="fwring" viewBox="0 0 430 430" aria-hidden="true"><circle cx="215.0" cy="215.0" r="160"/><g class="fwarrows"><path d="M301.0 79.6l8 6-8 6" transform="rotate(126.0 309.0 85.6)"/><path d="M359.2 258.4l8 6-8 6" transform="rotate(198.0 367.2 264.4)"/><path d="M207.0 369.0l8 6-8 6" transform="rotate(270.0 215.0 375.0)"/><path d="M54.8 258.4l8 6-8 6" transform="rotate(342.0 62.8 264.4)"/><path d="M113.0 79.6l8 6-8 6" transform="rotate(414.0 121.0 85.6)"/></g></svg>
+        <div class="fwhub"><div class="logo"><span class="par">(</span>Carepak<span class="par">)</span></div><span>the flywheel</span><b class="laps" id="laps">turn 1</b></div>
+        <div class="fwn" style="left:50.00%;top:12.79%;--k:0"><span>1</span>Software frees our time</div><div class="fwn" style="left:85.39%;top:38.50%;--k:1"><span>2</span>Doctors use our system</div><div class="fwn" style="left:71.87%;top:80.10%;--k:2"><span>3</span>Their pain, solved</div><div class="fwn" style="left:28.13%;top:80.10%;--k:3"><span>4</span>Complex patients referred</div><div class="fwn" style="left:14.61%;top:38.50%;--k:4"><span>5</span>Providers send more</div>
+        <i class="fwdot"></i>
+      </div>
+      <div class="chipsrow"><span class="ch2" data-lap="1">+ CCM</span><span class="ch2" data-lap="2">+ Clinical services</span><span class="ch2" data-lap="3">+ DME</span><span class="ch2" data-lap="4">+ More</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Pharmacies solve providers' pain · providers refer</span></div>
+</section>
+
+<!-- 4 · value prop + key activities -->
+<section class="slide" data-n="what">
+  <p class="eyebrow a">4 · Business model · how</p>
+  <h2 class="a d1">Who we serve. <em>What we do.</em></h2>
+  <div class="vp">
+    <div class="bm4s a d2">
+      <div class="bm"><h3>Customer segments</h3><ul><li><b>Buyer:</b> independent pharmacies (~19,000)</li><li><b>Patients:</b> Medicare, medically complex</li></ul></div>
+      <div class="bm"><h3>Relationships</h3><ul><li><b>Done for you:</b> owner only approves</li><li>Embedded with discharge teams</li></ul></div>
+      <div class="bm"><h3>Key partners</h3><ul><li>Physician practices, hospitals, ACOs</li><li>Home health, DME suppliers</li></ul></div>
+      <div class="bm"><h3>Channels</h3><ul><li>Founder-led sales to owners</li><li>Discharge planners and doctors refer</li></ul></div>
+    </div>
+    <div class="kwrap a d3">
+      <div class="vh">Key activities</div>
+      <div class="kw" aria-label="Key activities: bedside discharge delivery, prior auths and billing, DME fulfillment">
+        <svg class="kring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200.0" cy="200.0" r="140"/><g class="fwarrows"><path d="M313.2 124.0l8 6-8 6" transform="rotate(150.0 321.2 130.0)"/><path d="M192.0 334.0l8 6-8 6" transform="rotate(270.0 200.0 340.0)"/><path d="M70.8 124.0l8 6-8 6" transform="rotate(390.0 78.8 130.0)"/></g></svg>
+        <div class="khub"><div class="logo"><span class="par">(</span>Carepak<span class="par">)</span></div><span>we do the work</span></div>
+        <div class="kwn" style="left:50.00%;top:15.00%;--k:0"><span>1</span>Bedside discharge delivery</div><div class="kwn" style="left:80.31%;top:67.50%;--k:1"><span>2</span>Prior auths and billing</div><div class="kwn" style="left:19.69%;top:67.50%;--k:2"><span>3</span>DME fulfillment</div>
+      </div>
     </div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Done for you · aligned with providers</span></div>
@@ -353,7 +385,7 @@ document.getElementById('fs').onclick=e=>{e.stopPropagation();try{document.fulls
 addEventListener('keydown',e=>{if(e.key===' '||e.key==='k'){e.preventDefault();toggle()}else if(['ArrowRight','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='r'||e.key==='R')go(i);else if(e.key==='f'||e.key==='F')document.getElementById('fs').click()});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
 const vb=document.getElementById('vbar');let idle;function wake(){vb.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>vb.classList.add('idle'),2500)}addEventListener('mousemove',wake);wake();
-setInterval(()=>{const sl=S[i];if(sl.dataset.n!=='who')return;if(performance.now()-t0<2400){const ad=document.getElementById('added');ad.classList.remove('show');ad.textContent='';document.getElementById('laps').textContent='turn 1'}const n=[...sl.querySelectorAll('.fwn')];const t=(performance.now()-t0-2400)/12000;if(t<0)return;const k=Math.floor(((t%1)*6+.5))%6;n.forEach((x,j)=>x.classList.toggle('lit',j===k));const lap=Math.floor(t)+1;document.getElementById('laps').textContent='turn '+lap;const ADD=['+ CCM','+ Clinical services','+ DME','+ More as we go'],ad=document.getElementById('added'),w=ADD[Math.min(lap-2,3)];if(lap>=2){if(ad.textContent!==w){ad.classList.remove('show');void ad.offsetWidth;ad.textContent=w}ad.classList.add('show')}},120);
+setInterval(()=>{const sl=S[i];if(sl.dataset.n!=='who')return;if(performance.now()-t0<2400){sl.querySelectorAll('.ch2').forEach(c=>c.classList.remove('in'));document.getElementById('laps').textContent='turn 1'}const n=[...sl.querySelectorAll('.fwn')];const t=(performance.now()-t0-2400)/12000;if(t<0)return;const k=Math.floor(((t%1)*5+.5))%5;n.forEach((x,j)=>x.classList.toggle('lit',j===k));const lap=Math.floor(t)+1;document.getElementById('laps').textContent='turn '+lap;sl.querySelectorAll('.ch2').forEach(c=>c.classList.toggle('in',lap>+c.dataset.lap))},120);
 const h=parseInt((location.hash||'').slice(1));go(h>0?h-1:0);
 })();
 </script></body></html>
