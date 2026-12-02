@@ -261,6 +261,10 @@ h2 em{font-style:normal;color:var(--blue)}
 .who5 .vpt .vr b,.who5 .vpt .vr .pn,.who5 .vpt .vr .gn{white-space:nowrap}
 .who5 .kw{transform:scale(.88);transform-origin:top right}
 .bk tr.cac td{border-top:1.5px dashed var(--line);font-style:normal}
+
+.bk td:nth-child(2){color:#A9B4BA!important;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:470px}
+.bk tr.sum td:nth-child(2){color:#B8C2C7!important}
+.bk td{padding:9px 10px}
 </style></head><body>
 <div id="stage">
 
@@ -364,18 +368,18 @@ h2 em{font-style:normal;color:var(--blue)}
   <p class="per a d1">One independent pharmacy · average month</p>
   <div class="m6">
     <table class="bk a d2">
-      <tr><th>Revenue</th><th>Calculation</th><th>$ / month</th></tr>
-      <tr style="--r:0"><td>Clinical programs</td><td>CCM 60 pts × $60 = $3,600 · RPM 25 × $95 = $2,375<br>BHI 10 × $45 = $450 · TCM 8 × $200 = $1,600<br>Billed by doctors: $8,025 ≈ $8,000 × our 25%</td><td>$2,000</td></tr><tr style="--r:1"><td>Service fee</td><td>Billing, prior auths, ClaimGuard: $0.25 per Rx × 5,000 Rx a month (grows with volume)</td><td>$1,250</td></tr><tr style="--r:2"><td>DME share</td><td>$20,000 DME sales × 25% margin = $5,000 × 50% to us</td><td>$2,500</td></tr><tr style="--r:3"><td>Inventory exchange</td><td>$10,000 traded between pharmacies × 3% fee</td><td>$300</td></tr>
+      <tr><th>Revenue</th><th>How we get it</th><th>$ / month</th></tr>
+      <tr style="--r:0"><td>Clinical programs</td><td>CCM 60 + RPM 25 + BHI 10 + TCM 8 patients ≈ $8,000 billed × our 25%</td><td>$2,000</td></tr><tr style="--r:1"><td>Service fee</td><td>$0.25 per Rx × 5,000 Rx a month (grows with volume)</td><td>$1,250</td></tr><tr style="--r:2"><td>DME share</td><td>$20,000 DME sales × 25% margin × 50% to us</td><td>$2,500</td></tr><tr style="--r:3"><td>Inventory exchange</td><td>$10,000 traded between pharmacies × 3%</td><td>$300</td></tr>
       <tr class="sum" style="--r:4"><td>Total revenue</td><td>$2,000 + $1,250 + $2,500 + $300</td><td>$6,050</td></tr>
       <tr><th>Cost</th><th></th><th></th></tr>
-      <tr class="c" style="--r:5"><td>Care-coordination staff</td><td>Runs CCM / RPM / BHI / TCM calls and enrollment</td><td>−$1,000</td></tr><tr class="c" style="--r:6"><td>Delivery, devices, cloud</td><td>8 discharge deliveries × $25 = $200 · 25 RPM devices × $10 = $250<br>Cloud + AI $200 · support $100</td><td>−$750</td></tr>
+      <tr class="c" style="--r:5"><td>Care-coordination staff</td><td>Runs the clinical program calls</td><td>−$1,000</td></tr><tr class="c" style="--r:6"><td>Delivery, devices, cloud</td><td>Deliveries $200 + RPM devices $250 + cloud $200 + support $100</td><td>−$750</td></tr>
       <tr class="sum c" style="--r:7"><td>Total cost</td><td>$1,000 + $750</td><td>−$1,750</td></tr>
       <tr class="sum" style="--r:8"><td>Contribution</td><td>$6,050 − $1,750</td><td>$4,300</td></tr>
-      <tr class="c cac" style="--r:9"><td>CAC (one-time)</td><td>Founder sales + migration + training, paid once per pharmacy</td><td>−$3,000</td></tr>
+      <tr class="c cac" style="--r:9"><td>CAC (one-time)</td><td>Founder sales + migration + training, paid once</td><td>−$3,000</td></tr>
     </table>
     <div class="kpis v a d4">
       <div class="gain2"><span class="kn">+$<span class="num" data-count="5700">0</span></span><span>Pharmacy's added revenue / month<br>$8,000 × 40% = $3,200 clinical<br>+ $2,500 DME (other half of margin)</span></div>
-      <div><span class="kn">$<span class="num" data-count="430000">0</span></span><span>LTV = $4,300 ÷ 1% monthly churn<br>1 ÷ 1% = 100 months ≈ 8 years. Integrated pharmacies rarely switch.</span></div>
+      <div><span class="kn">$<span class="num" data-count="430000">0</span></span><span>LTV = $4,300 ÷ 1% monthly churn<br>1% a month ≈ 8-year life (our assumption). No published churn rate for pharmacy software; switching is costly, so owners rarely change.</span></div>
       <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC, one-time: founder sales, migration, training · payback $3,000 ÷ $4,300 ≈ 0.7 months</span></div>
       <div><span class="kn">~<span class="num" data-count="143">0</span> : 1</span><span>LTV : CAC = $430,000 ÷ $3,000</span></div>
     </div>
