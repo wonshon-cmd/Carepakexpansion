@@ -245,7 +245,7 @@ h2 em{font-style:normal;color:var(--blue)}
 .kpis.v{grid-template-columns:1fr;margin-top:0}
 .kpis.v div>span:last-child{font-size:12.5px}
 
-.cv{margin-top:90px}
+.cv{margin-top:90px;text-align:center}.cv .cvt{justify-content:center}
 .cvl{font-size:40px;margin-bottom:30px}.cvl .os{font-family:var(--display);font-weight:500;color:var(--blue);margin-left:6px;letter-spacing:0}
 .cv h1{font-family:var(--display);font-weight:500;font-size:96px;line-height:1;letter-spacing:-3.2px;margin:0}
 .cvp{font-family:var(--display);font-size:54px;letter-spacing:-1.6px;margin:18px 0 0;color:var(--ink)}.cvp em{font-style:normal;color:var(--blue)}
@@ -264,7 +264,6 @@ h2 em{font-style:normal;color:var(--blue)}
     <div class="logo cvl a"><span class="par">(</span>Carepak<span class="par">)</span><span class="os">OS</span></div>
     <h1 class="a d1">Pharmacy, Redesigned.</h1>
     <p class="cvp a d2">Survival to <em>thrival.</em></p>
-    <div class="cvt a d3"><span>Incentives aligned.</span><span>Problems solved.</span></div>
     <p class="cvn a d4">Joseph Shon <i>·</i> Gloria He</p>
   </div>
   <div class="foot"><span>(Carepak)</span><span>OIDD 6140 · Concept Pitch</span></div>
@@ -363,18 +362,18 @@ h2 em{font-style:normal;color:var(--blue)}
   <div class="m6">
     <table class="bk a d2">
       <tr><th>Revenue</th><th>Calculation</th><th>$ / month</th></tr>
-      <tr style="--r:0"><td>Clinical programs</td><td>CCM 60 pts × $60 = $3,600 · RPM 25 × $95 = $2,375<br>BHI 10 × $45 = $450 · TCM 8 × $200 = $1,600<br>Billed by doctors: $8,025 ≈ $8,000 × our 25%</td><td>$2,000</td></tr><tr style="--r:1"><td>Service fee</td><td>Billing, prior auths, ClaimGuard: flat monthly fee</td><td>$500</td></tr><tr style="--r:2"><td>DME share</td><td>$4,000 DME sales × 25% margin = $1,000 × 50% to us</td><td>$500</td></tr><tr style="--r:3"><td>Inventory exchange</td><td>$10,000 traded between pharmacies × 3% fee</td><td>$300</td></tr>
-      <tr class="sum" style="--r:4"><td>Total revenue</td><td>$2,000 + $500 + $500 + $300</td><td>$3,300</td></tr>
+      <tr style="--r:0"><td>Clinical programs</td><td>CCM 60 pts × $60 = $3,600 · RPM 25 × $95 = $2,375<br>BHI 10 × $45 = $450 · TCM 8 × $200 = $1,600<br>Billed by doctors: $8,025 ≈ $8,000 × our 25%</td><td>$2,000</td></tr><tr style="--r:1"><td>Service fee</td><td>Billing, prior auths, ClaimGuard: $0.25 per Rx × 5,000 Rx a month (grows with volume)</td><td>$1,250</td></tr><tr style="--r:2"><td>DME share</td><td>$20,000 DME sales × 25% margin = $5,000 × 50% to us</td><td>$2,500</td></tr><tr style="--r:3"><td>Inventory exchange</td><td>$10,000 traded between pharmacies × 3% fee</td><td>$300</td></tr>
+      <tr class="sum" style="--r:4"><td>Total revenue</td><td>$2,000 + $1,250 + $2,500 + $300</td><td>$6,050</td></tr>
       <tr><th>Cost</th><th></th><th></th></tr>
       <tr class="c" style="--r:5"><td>Care-coordination staff</td><td>Runs CCM / RPM / BHI / TCM calls and enrollment</td><td>−$1,000</td></tr><tr class="c" style="--r:6"><td>Delivery, devices, cloud</td><td>8 discharge deliveries × $25 = $200 · 25 RPM devices × $10 = $250<br>Cloud + AI $200 · support $100</td><td>−$750</td></tr>
       <tr class="sum c" style="--r:7"><td>Total cost</td><td>$1,000 + $750</td><td>−$1,750</td></tr>
-      <tr class="sum" style="--r:8"><td>Contribution</td><td>$3,300 − $1,750</td><td>$1,550</td></tr>
+      <tr class="sum" style="--r:8"><td>Contribution</td><td>$6,050 − $1,750</td><td>$4,300</td></tr>
     </table>
     <div class="kpis v a d4">
-      <div class="gain2"><span class="kn">+$<span class="num" data-count="3700">0</span></span><span>Pharmacy's added revenue / month<br>$8,000 × 40% = $3,200 clinical<br>+ $500 DME (other half of margin)</span></div>
-      <div><span class="kn">$<span class="num" data-count="155000">0</span></span><span>LTV = $1,550 ÷ 1% monthly churn<br>1 ÷ 1% = 100 months ≈ 8 years. Integrated pharmacies rarely switch.</span></div>
-      <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC, one-time: founder sales, migration, training · payback $3,000 ÷ $1,550 ≈ 1.9 months</span></div>
-      <div><span class="kn">~<span class="num" data-count="52">0</span> : 1</span><span>LTV : CAC = $155,000 ÷ $3,000</span></div>
+      <div class="gain2"><span class="kn">+$<span class="num" data-count="5700">0</span></span><span>Pharmacy's added revenue / month<br>$8,000 × 40% = $3,200 clinical<br>+ $2,500 DME (other half of margin)</span></div>
+      <div><span class="kn">$<span class="num" data-count="430000">0</span></span><span>LTV = $4,300 ÷ 1% monthly churn<br>1 ÷ 1% = 100 months ≈ 8 years. Integrated pharmacies rarely switch.</span></div>
+      <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC, one-time: founder sales, migration, training · payback $3,000 ÷ $4,300 ≈ 0.7 months</span></div>
+      <div><span class="kn">~<span class="num" data-count="143">0</span> : 1</span><span>LTV : CAC = $430,000 ÷ $3,000</span></div>
     </div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>All figures are assumptions to test; Medicare rates approximate</span></div>
