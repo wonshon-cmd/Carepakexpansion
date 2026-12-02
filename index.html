@@ -84,7 +84,7 @@ h2 em{font-style:normal;color:var(--blue)}
 .m5{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;margin-top:22px}
 .rr{display:grid;grid-template-columns:280px 1fr 76px;align-items:center;gap:12px;font-size:16px;margin-bottom:16px}
 .rr i{display:block;height:20px;border-radius:5px;background:linear-gradient(90deg,#7FCDEE,var(--blue));width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.on .rr i{width:calc(var(--w)*2)}
+.on .rr i{width:var(--w)}
 .on .rr:nth-of-type(2) i{transition-delay:.6s}.on .rr:nth-of-type(3) i{transition-delay:.8s}.on .rr:nth-of-type(4) i{transition-delay:1s}.on .rr:nth-of-type(5) i{transition-delay:1.2s}.on .rr:nth-of-type(6) i{transition-delay:1.4s}.on .rr:nth-of-type(7) i{transition-delay:1.6s}
 .rr b{text-align:right;font-variant-numeric:tabular-nums}
 .tot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;margin-top:6px;font-family:var(--display);font-size:24px}.tot b{font-weight:500;color:var(--blue)}
@@ -191,6 +191,24 @@ h2 em{font-style:normal;color:var(--blue)}
 .bm4s{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bm4s .bm{padding:14px 16px;min-height:0}.bm4s .bm li{font-size:15px;margin-bottom:4px}
 .vp .kwrap{justify-self:end}
+
+.pp{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.pr{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pr.hi{background:var(--wash);border-color:#BFE3F4}
+.pw{display:flex;justify-content:space-between;align-items:baseline}.pw b{font-size:15px}.pw span{font-size:12.5px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px;align-items:center}
+.pl{width:20px;height:9px;border-radius:5px;opacity:0;transform:scale(.3)}
+.pl.g{background:#C9D3D8}.pl.b{background:var(--blue)}
+.on .pl{animation:popin .35s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(1.2s + var(--p)*.12s)}
+@keyframes popin{to{opacity:1;transform:none}}
+.pills em{font-style:normal;font-weight:700;color:var(--blue);margin-left:2px}
+.pv{font-size:13.5px;font-weight:600;color:var(--deep);display:flex;flex-wrap:wrap;gap:6px}
+.pv span{background:#fff;border:1px solid #BFE3F4;border-radius:10px;padding:2px 8px}
+.pv.neg{color:var(--red)}
+
+.per{display:inline-block;margin:10px 0 0;font-size:14px;font-weight:600;color:#fff;background:var(--blue);border-radius:16px;padding:4px 14px}
+.tot.cost b{color:var(--red)}
+.m5 .vh{font-size:13px}
 </style></head><body>
 <div id="stage">
 
@@ -217,11 +235,11 @@ h2 em{font-style:normal;color:var(--blue)}
       <p class="sub">of patients drive 50% of U.S. health spending</p>
     </div>
     <div class="card a d4">
-      <div class="ch"><b>Readmissions cost everyone</b><span>Medicare, 30 days after discharge</span></div>
-      <div class="rgrid">
-        <div><span class="rn"><span class="num" data-count="80">0</span>%</span><span>of hospitals penalized</span></div>
-        <div><span class="rn">$<span class="num" data-count="15200">0</span></span><span>per readmission</span></div>
-        <div><span class="rn">$<span class="num" data-count="17">0</span>B+</span><span>Medicare a year</span></div>
+      <div class="ch"><b>Profit per patient</b><span>Per month · illustrative</span></div>
+      <div class="pp">
+        <div class="pr"><div class="pw"><b>Healthy commercial</b><span>1–2 meds</span></div><div class="pills"><i class="pl g" style="--p:0"></i><i class="pl g" style="--p:1"></i></div><div class="pv neg">Often a loss</div></div>
+        <div class="pr hi"><div class="pw"><b>Complex, top 5%</b><span>10+ meds</span></div><div class="pills"><i class="pl b" style="--p:0"></i><i class="pl b" style="--p:1"></i><i class="pl b" style="--p:2"></i><i class="pl b" style="--p:3"></i><i class="pl b" style="--p:4"></i><i class="pl b" style="--p:5"></i><i class="pl b" style="--p:6"></i><i class="pl b" style="--p:7"></i><i class="pl b" style="--p:8"></i><i class="pl b" style="--p:9"></i><em>+</em></div>
+          <div class="pv"><span>+ CCM ~$60</span><span>+ RPM ~$95</span><span>+ DME</span></div></div>
       </div>
     </div>
   </div>
@@ -230,7 +248,7 @@ h2 em{font-style:normal;color:var(--blue)}
     <div><b>Hospitals &amp; discharge teams</b><span>Readmission penalties; complex discharges take hours</span></div>
     <div><b>Doctors</b><span>Endless callbacks; pay tied to quality</span></div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>NCPA Digest (as reported); Drug Channels; AHRQ; AHRQ HCUP; CMS HRRP FY2027</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>NCPA Digest (as reported); Drug Channels; AHRQ · CCM/RPM: approx. Medicare rates</span></div>
 </section>
 
 <!-- 2 · solution -->
@@ -304,31 +322,26 @@ h2 em{font-style:normal;color:var(--blue)}
 <section class="slide" data-n="money">
   <p class="eyebrow a">5 · Business model · money</p>
   <h2 class="a d1">Free software. <em>We earn when the pharmacy earns.</em></h2>
+  <p class="per a d1">One independent pharmacy · average month</p>
   <div class="m5">
     <div class="col">
-      <div class="vh a d2">Revenue streams · per pharmacy, per month</div>
-      <div class="rr a d2" style="--w:46.5%"><span>Share of clinical programs (25%)</span><i></i><b>$2,000</b></div>
-      <div class="rr a d2" style="--w:14%"><span>Discharge program (hospitals / ACOs)</span><i></i><b>$600</b></div>
-      <div class="rr a d3" style="--w:11.6%"><span>Service fee (billing, prior auths, ClaimGuard)</span><i></i><b>$500</b></div>
-      <div class="rr a d3" style="--w:11.6%"><span>DME margin share</span><i></i><b>$500</b></div>
-      <div class="rr a d3" style="--w:9.3%"><span>Network membership</span><i></i><b>$400</b></div>
-      <div class="rr a d3" style="--w:7%"><span>Inventory exchange (3%)</span><i></i><b>$300</b></div>
-      <div class="tot a d4"><span>Revenue</span><b>$4,300</b></div>
+      <div class="vh a d2">Revenue</div>
+      <div class="rr a d2" style="--w:46.2%"><span>Share of clinical programs (25%)</span><i></i><b>$2,000</b></div><div class="rr a d2" style="--w:13.8%"><span>Discharge program (hospitals / ACOs)</span><i></i><b>$600</b></div><div class="rr a d3" style="--w:11.5%"><span>Service fee (billing, prior auths, ClaimGuard)</span><i></i><b>$500</b></div><div class="rr a d3" style="--w:11.5%"><span>DME margin share</span><i></i><b>$500</b></div><div class="rr a d3" style="--w:6.9%"><span>Inventory exchange (3%)</span><i></i><b>$300</b></div>
+      <div class="tot a d4"><span>Total revenue</span><b>$3,900</b></div>
     </div>
     <div class="col">
-      <div class="vh a d2">Cost structure</div>
+      <div class="vh a d2">Cost</div>
       <div class="cr a d3"><span>Care-coordination staff</span><b>−$1,000</b></div>
       <div class="cr a d3"><span>Couriers, RPM devices, cloud, support</span><b>−$750</b></div>
-      <div class="cr fixed a d3"><span>Fixed: engineering, integrations, certifications</span></div>
+      <div class="tot cost a d3"><span>Total cost</span><b>−$1,750</b></div>
       <div class="kpis a d4">
-        <div><span class="kn">$<span class="num" data-count="2550">0</span></span><span>contribution (~59%)</span></div>
-        <div><span class="kn"><span class="num" data-count="1.2" data-dec="1">0</span> mo</span><span>payback on $3,000 CAC</span></div>
-        <div><span class="kn"><span class="num" data-count="43">0</span> : 1</span><span>LTV : CAC</span></div>
+        <div><span class="kn">$<span class="num" data-count="107500">0</span></span><span>LTV</span></div>
+        <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC (one-time)</span></div>
+        <div><span class="kn">~<span class="num" data-count="36">0</span> : 1</span><span>LTV : CAC</span></div>
       </div>
-      <p class="keep a d5"><b>The pharmacy keeps</b> ~$3,200 a month in new clinical income, its patients, and no owner time.</p>
     </div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>All figures are assumptions to test; Medicare rates approximate</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>LTV = ($3,900 − $1,750) ÷ 2% monthly churn · all figures are assumptions to test</span></div>
 </section>
 
 </div>
