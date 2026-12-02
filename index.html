@@ -103,6 +103,16 @@ h2 em{font-style:normal;color:var(--blue)}
 #pg{white-space:nowrap;min-width:36px;text-align:center}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.a,.vpt .vr{opacity:1!important;transform:none!important;animation:none!important}.rr i{transition:none!important}.mline{stroke-dashoffset:0}}
+
+.flow2{display:flex;flex-direction:column;gap:4px}
+.fl{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;opacity:0;transform:translateX(-14px);transition:all .55s cubic-bezier(.2,.7,.2,1)}
+.on .fl{opacity:1;transform:none;transition-delay:calc(.4s + var(--k)*.7s)}
+.fl .n{font-family:var(--display);font-size:32px;line-height:1;color:var(--blue);width:22px;flex:none}
+.fl b{font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.2px}.fl p{margin:3px 0 0;font-size:14.5px;line-height:1.4;color:#33434d}
+.fl.win{background:var(--blue);border-color:var(--blue);color:#fff}.fl.win .n,.fl.win p{color:#e3f5fd}
+.on .fl.win{animation:pulse2 2.4s 3.4s ease-in-out infinite}@keyframes pulse2{50%{box-shadow:0 0 0 8px rgba(3,158,220,.15)}}
+.fa{text-align:center;color:var(--blue);font-size:18px;line-height:1;opacity:0;transition:opacity .4s}
+.on .fa{opacity:1;transition-delay:calc(.8s + var(--k)*.7s)}
 </style></head><body>
 <div id="stage">
 
@@ -150,13 +160,16 @@ h2 em{font-style:normal;color:var(--blue)}
 <!-- 2 · solution -->
 <section class="slide" data-n="sol">
   <p class="eyebrow a">2 · Our solution</p>
-  <h2 class="a d1">CarepakOS + a done-for-you network. <em>We take the complex patient off everyone's plate.</em></h2>
+  <h2 class="a d1">We don't replace their software. <em>We add what wins them complex patients.</em></h2>
   <div class="s2">
-    <div class="soft">
-      <div class="sh a d2">What the software does</div>
-      <div class="pt a d2"><span class="n">1</span><div><b>Automates dispensing</b><p>Frees up the pharmacist's hours. Improving efficiency more than 300%.</p></div></div>
-      <div class="pt a d3"><span class="n">2</span><div><b>Documents the monthly patient call</b><p>Turns a conversation the pharmacy already has into a billable service (CCM, BHI, RPM).</p></div></div>
-      <div class="pt a d4"><span class="n">3</span><div><b>One portal for providers</b><p>Doctors, discharge planners and hospitals get one stop for medications, DME, supplies and med rec.</p></div></div>
+    <div class="flow2">
+      <div class="fl" style="--k:0"><span class="n">1</span><div><b>Add CarepakOS next to their current system</b><p>No switching, nothing to relearn. Switching core software slows adoption, so we add on and pay off from day one.</p></div></div>
+      <div class="fa" style="--k:0">↓</div>
+      <div class="fl" style="--k:1"><span class="n">2</span><div><b>The provider portal solves their pain right away</b><p>Hospitals, discharge planners and doctors log in to one place: send the discharge, we handle meds, DME, supplies and med rec.</p></div></div>
+      <div class="fa" style="--k:1">↓</div>
+      <div class="fl" style="--k:2"><span class="n">3</span><div><b>At discharge, meds are delivered</b><p>To the bedside before they go home. Their pain is solved: no callbacks, fewer readmissions.</p></div></div>
+      <div class="fa" style="--k:2">↓</div>
+      <div class="fl win" style="--k:3"><span class="n">4</span><div><b>We get the medically complex patients</b><p>They stay with the pharmacy every month: packets, CCM, DME.</p></div></div>
     </div>
     <div class="live a d3">
       <div class="lh"><span class="pdot"></span><div><b>Discharge · Rosa M., 78</b><span>Goes home at 2 pm · illustrative</span></div></div>
@@ -170,7 +183,7 @@ h2 em{font-style:normal;color:var(--blue)}
       </ol>
     </div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>300%: Carepak Pharmacy's own workflow (3×)</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Add-on, not a replacement</span></div>
 </section>
 
 <!-- 3 · customers, relationships, partners, channels -->
