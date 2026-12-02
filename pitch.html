@@ -236,16 +236,16 @@ h2 em{font-style:normal;color:var(--blue)}
 .bk{width:100%;border-collapse:collapse;font-size:14px}
 .bk th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--deep);padding:8px 10px 6px;border-bottom:1.5px solid var(--ink)}
 .bk th:last-child,.bk td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bk td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.bk td:first-child{font-weight:600;width:210px}.bk td:nth-child(2){color:var(--muted);font-size:13px}
+.bk td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.bk td:first-child{font-weight:600;width:170px}.bk td:nth-child(2){color:#33434d;font-size:12.5px;line-height:1.45;font-variant-numeric:tabular-nums}
 .bk td:last-child{font-weight:600}
 .bk tr.c td:last-child{color:var(--red)}
-.bk tr.sum td{background:var(--wash);font-family:var(--display);font-size:17px;font-weight:500}.bk tr.sum td:last-child{color:var(--blue)}.bk tr.sum.c td:last-child{color:var(--red)}
+.bk tr.sum td{background:var(--wash);font-family:var(--display);font-size:16px;font-weight:500}.bk tr.sum td:nth-child(2){font-family:var(--body);font-size:12.5px;color:var(--muted)}.bk tr.sum td:last-child{color:var(--blue)}.bk tr.sum.c td:last-child{color:var(--red)}
 .bk tr[style]{opacity:0;transition:opacity .4s}.on .bk tr[style]{opacity:1;transition-delay:calc(.5s + var(--r)*.15s)}
 .kpis.v{grid-template-columns:1fr;margin-top:0}
 .kpis.v div>span:last-child{font-size:12.5px}
 
-.cv{margin-top:120px}
+.cv{margin-top:90px}
 .cvl{font-size:40px;margin-bottom:30px}.cvl .os{font-family:var(--display);font-weight:500;color:var(--blue);margin-left:6px;letter-spacing:0}
 .cv h1{font-family:var(--display);font-weight:500;font-size:96px;line-height:1;letter-spacing:-3.2px;margin:0}
 .cvp{font-family:var(--display);font-size:54px;letter-spacing:-1.6px;margin:18px 0 0;color:var(--ink)}.cvp em{font-style:normal;color:var(--blue)}
@@ -253,6 +253,8 @@ h2 em{font-style:normal;color:var(--blue)}
 .cvt span{font-size:18px;font-weight:600;padding:8px 18px;border-radius:22px;background:var(--wash);color:var(--deep)}
 .on .cvp em{animation:glowb 3s 1.5s ease-in-out infinite}@keyframes glowb{50%{text-shadow:0 0 26px rgba(3,158,220,.35)}}
 .kpis.v .gain2{background:var(--blue)}.kpis.v .gain2 .kn{color:#fff}.kpis.v .gain2 span:last-child{color:#e3f5fd}
+.kpis.v{gap:8px}.kpis.v div{padding:8px 12px}.kpis.v .kn{font-size:26px}.kpis.v div>span:last-child{font-size:11.5px;line-height:1.4}
+.cvn{font-family:var(--display);font-weight:500;font-size:34px;letter-spacing:-.6px;margin:44px 0 0;color:var(--ink)}.cvn i{font-style:normal;color:var(--blue);margin:0 8px}
 </style></head><body>
 <div id="stage">
 
@@ -263,8 +265,9 @@ h2 em{font-style:normal;color:var(--blue)}
     <h1 class="a d1">Pharmacy, Redesigned.</h1>
     <p class="cvp a d2">Survival to <em>thrival.</em></p>
     <div class="cvt a d3"><span>Incentives aligned.</span><span>Problems solved.</span></div>
+    <p class="cvn a d4">Joseph Shon <i>·</i> Gloria He</p>
   </div>
-  <div class="foot"><span>Joseph Shon &amp; Gloria He</span><span>OIDD 6140 · Concept Pitch</span></div>
+  <div class="foot"><span>(Carepak)</span><span>OIDD 6140 · Concept Pitch</span></div>
 </section>
 
 <!-- 1 · pain points -->
@@ -359,18 +362,19 @@ h2 em{font-style:normal;color:var(--blue)}
   <p class="per a d1">One independent pharmacy · average month</p>
   <div class="m6">
     <table class="bk a d2">
-      <tr><th>Revenue</th><th>How we get it</th><th>$ / month</th></tr>
-      <tr style="--r:0"><td>Clinical programs (our 25%)</td><td>CCM 60 × ~$60 + RPM 25 × ~$95 + BHI 10 × ~$45 + TCM 8 × ~$200 ≈ $8,000 billed by doctors × 25%</td><td>$2,000</td></tr><tr style="--r:2"><td>Service fee</td><td>Billing, prior auths, ClaimGuard (flat)</td><td>$500</td></tr><tr style="--r:3"><td>DME share</td><td>$4,000 DME sales × 25% margin × 50% to us</td><td>$500</td></tr><tr style="--r:4"><td>Inventory exchange</td><td>3% fee on $10,000 traded between pharmacies</td><td>$300</td></tr>
-      <tr class="sum" style="--r:5"><td>Total revenue</td><td></td><td>$3,300</td></tr>
+      <tr><th>Revenue</th><th>Calculation</th><th>$ / month</th></tr>
+      <tr style="--r:0"><td>Clinical programs</td><td>CCM 60 pts × $60 = $3,600 · RPM 25 × $95 = $2,375<br>BHI 10 × $45 = $450 · TCM 8 × $200 = $1,600<br>Billed by doctors: $8,025 ≈ $8,000 × our 25%</td><td>$2,000</td></tr><tr style="--r:1"><td>Service fee</td><td>Billing, prior auths, ClaimGuard: flat monthly fee</td><td>$500</td></tr><tr style="--r:2"><td>DME share</td><td>$4,000 DME sales × 25% margin = $1,000 × 50% to us</td><td>$500</td></tr><tr style="--r:3"><td>Inventory exchange</td><td>$10,000 traded between pharmacies × 3% fee</td><td>$300</td></tr>
+      <tr class="sum" style="--r:4"><td>Total revenue</td><td>$2,000 + $500 + $500 + $300</td><td>$3,300</td></tr>
       <tr><th>Cost</th><th></th><th></th></tr>
-      <tr class="c" style="--r:6"><td>Care-coordination staff</td><td>Runs the clinical programs</td><td>−$1,000</td></tr><tr class="c" style="--r:7"><td>Couriers, RPM devices, cloud, support</td><td>8 × $25 + 25 × $10 + $200 + $100</td><td>−$750</td></tr>
-      <tr class="sum c" style="--r:8"><td>Total cost</td><td></td><td>−$1,750</td></tr>
+      <tr class="c" style="--r:5"><td>Care-coordination staff</td><td>Runs CCM / RPM / BHI / TCM calls and enrollment</td><td>−$1,000</td></tr><tr class="c" style="--r:6"><td>Delivery, devices, cloud</td><td>8 discharge deliveries × $25 = $200 · 25 RPM devices × $10 = $250<br>Cloud + AI $200 · support $100</td><td>−$750</td></tr>
+      <tr class="sum c" style="--r:7"><td>Total cost</td><td>$1,000 + $750</td><td>−$1,750</td></tr>
+      <tr class="sum" style="--r:8"><td>Contribution</td><td>$3,300 − $1,750</td><td>$1,550</td></tr>
     </table>
     <div class="kpis v a d4">
-      <div class="gain2"><span class="kn">+$<span class="num" data-count="3700">0</span></span><span>Pharmacy's added revenue from our programs: 40% of $8,000 clinical billing ($3,200) + half the DME margin ($500)</span></div>
-      <div><span class="kn">$<span class="num" data-count="155000">0</span></span><span>LTV = ($3,300 − $1,750) ÷ 1% monthly churn (~8-year life). Once integrated with providers, pharmacies rarely switch.</span></div>
-      <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC, one-time: sales + onboarding</span></div>
-      <div><span class="kn">~<span class="num" data-count="52">0</span> : 1</span><span>LTV : CAC</span></div>
+      <div class="gain2"><span class="kn">+$<span class="num" data-count="3700">0</span></span><span>Pharmacy's added revenue / month<br>$8,000 × 40% = $3,200 clinical<br>+ $500 DME (other half of margin)</span></div>
+      <div><span class="kn">$<span class="num" data-count="155000">0</span></span><span>LTV = $1,550 ÷ 1% monthly churn<br>1 ÷ 1% = 100 months ≈ 8 years. Integrated pharmacies rarely switch.</span></div>
+      <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC, one-time: founder sales, migration, training · payback $3,000 ÷ $1,550 ≈ 1.9 months</span></div>
+      <div><span class="kn">~<span class="num" data-count="52">0</span> : 1</span><span>LTV : CAC = $155,000 ÷ $3,000</span></div>
     </div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>All figures are assumptions to test; Medicare rates approximate</span></div>
