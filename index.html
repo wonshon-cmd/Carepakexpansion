@@ -209,8 +209,62 @@ h2 em{font-style:normal;color:var(--blue)}
 .per{display:inline-block;margin:10px 0 0;font-size:14px;font-weight:600;color:#fff;background:var(--blue);border-radius:16px;padding:4px 14px}
 .tot.cost b{color:var(--red)}
 .m5 .vh{font-size:13px}
+
+.hb{display:grid;grid-template-columns:330px 30px 1fr;align-items:center;gap:10px;margin-top:20px}
+.hbp{background:var(--redwash);border:1px solid #F3CFC8;border-radius:14px;padding:12px 16px}
+.hbp b{display:block;font-size:17px;color:#B93B30}.hbp span{font-size:14px;color:#33434d;line-height:1.4}
+.hba{font-size:26px;color:var(--blue);text-align:center}
+.hbs{background:var(--wash);border:1px solid #BFE3F4;border-radius:14px;padding:12px 16px}
+.hl{font-size:11.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--deep)}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.chs span{font-size:15px;font-weight:600;background:#fff;border:1px solid #BFE3F4;border-radius:16px;padding:4px 12px;opacity:0;transform:scale(.7)}
+.on .chs span{animation:popin .4s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:calc(1.6s + var(--c)*.25s)}
+.hbs em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--blue)}
+
+.kc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.kcb{border:1px solid var(--line);border-radius:14px;padding:12px 18px;background:#fff}
+.kcb:first-child{background:var(--wash);border-color:#BFE3F4}
+.kcb h3{font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--deep);margin-bottom:4px}
+.kcb p{margin:0;font-size:16px;line-height:1.4;color:#24343e}.kcb b{color:var(--ink);font-weight:600}
+.who5{display:grid;grid-template-columns:1fr 360px;gap:30px;margin-top:14px;align-items:start}
+.who5 .vpt .vr{grid-template-columns:120px 150px 18px 1fr;padding:11px 14px;font-size:14.5px;margin-bottom:9px}
+.who5 .kw{width:360px;height:360px;margin-top:22px}
+.who5 .kwn{width:150px;font-size:14.5px;padding:8px 10px}.who5 .kwn span{font-size:19px}
+.who5 .khub{width:130px;height:130px}.who5 .khub .logo{font-size:23px}
+
+.m6{display:grid;grid-template-columns:1fr 250px;gap:26px;margin-top:16px;align-items:start}
+.bk{width:100%;border-collapse:collapse;font-size:14px}
+.bk th{text-align:left;font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--deep);padding:8px 10px 6px;border-bottom:1.5px solid var(--ink)}
+.bk th:last-child,.bk td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bk td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.bk td:first-child{font-weight:600;width:210px}.bk td:nth-child(2){color:var(--muted);font-size:13px}
+.bk td:last-child{font-weight:600}
+.bk tr.c td:last-child{color:var(--red)}
+.bk tr.sum td{background:var(--wash);font-family:var(--display);font-size:17px;font-weight:500}.bk tr.sum td:last-child{color:var(--blue)}.bk tr.sum.c td:last-child{color:var(--red)}
+.bk tr[style]{opacity:0;transition:opacity .4s}.on .bk tr[style]{opacity:1;transition-delay:calc(.5s + var(--r)*.15s)}
+.kpis.v{grid-template-columns:1fr;margin-top:0}
+.kpis.v div>span:last-child{font-size:12.5px}
+
+.cv{margin-top:120px}
+.cvl{font-size:40px;margin-bottom:30px}.cvl .os{font-family:var(--display);font-weight:500;color:var(--blue);margin-left:6px;letter-spacing:0}
+.cv h1{font-family:var(--display);font-weight:500;font-size:96px;line-height:1;letter-spacing:-3.2px;margin:0}
+.cvp{font-family:var(--display);font-size:54px;letter-spacing:-1.6px;margin:18px 0 0;color:var(--ink)}.cvp em{font-style:normal;color:var(--blue)}
+.cvt{display:flex;gap:14px;margin-top:34px}
+.cvt span{font-size:18px;font-weight:600;padding:8px 18px;border-radius:22px;background:var(--wash);color:var(--deep)}
+.on .cvp em{animation:glowb 3s 1.5s ease-in-out infinite}@keyframes glowb{50%{text-shadow:0 0 26px rgba(3,158,220,.35)}}
 </style></head><body>
 <div id="stage">
+
+<!-- cover -->
+<section class="slide" data-n="cover">
+  <div class="cv">
+    <div class="logo cvl a"><span class="par">(</span>Carepak<span class="par">)</span><span class="os">OS</span></div>
+    <h1 class="a d1">Pharmacy, Redesigned.</h1>
+    <p class="cvp a d2">Survival to <em>thrival.</em></p>
+    <div class="cvt a d3"><span>Incentives aligned.</span><span>Problems solved.</span></div>
+  </div>
+  <div class="foot"><span>Joseph Shon &amp; Gloria He</span><span>OIDD 6140 · Concept Pitch</span></div>
+</section>
 
 <!-- 1 · pain points -->
 <section class="slide" data-n="pain">
@@ -218,7 +272,7 @@ h2 em{font-style:normal;color:var(--blue)}
   <h2 class="a d1" style="font-size:32px">Pharmacies need to survive. Providers can't keep up with complex patients.<br><em>But pharmacies need those complex patients to survive.</em></h2>
   <div class="p1" style="margin-top:20px">
     <div class="card a d2">
-      <div class="ch"><b>Pharmacy margins keep shrinking</b><span>Filling unprofitable patients · gross margin</span></div>
+      <div class="ch"><b>Thinning margins</b><span>Serving commercial patients whose insurance pays below cost</span></div>
       <svg class="mchart" viewBox="0 0 360 150" aria-label="Gross margin fell from 24.0% in 2010 to 18.2% in 2024">
         <g class="mgrid"><line x1="30" x2="350" y1="22" y2="22"/><line x1="30" x2="350" y1="62" y2="62"/><line x1="30" x2="350" y1="102" y2="102"/>
         <text x="24" y="26">24%</text><text x="24" y="66">21%</text><text x="24" y="106">18%</text></g>
@@ -243,10 +297,10 @@ h2 em{font-style:normal;color:var(--blue)}
       </div>
     </div>
   </div>
-  <div class="pains a d5">
-    <div><b>Independent pharmacies</b><span>Margins shrink from filling unprofitable patients</span></div>
-    <div><b>Hospitals &amp; discharge teams</b><span>Readmission penalties; complex discharges take hours</span></div>
-    <div><b>Doctors</b><span>Endless callbacks; pay tied to quality</span></div>
+  <div class="hb a d5">
+    <div class="hbp"><b>Complex patients are a headache</b><span>for hospitalists, discharge planners and PCPs. They want someone who solves it.</span></div>
+    <div class="hba">→</div>
+    <div class="hbs"><span class="hl">We solve</span><div class="chs"><span style="--c:0">Live updates</span><span style="--c:1">Meds to bed at discharge</span><span style="--c:2">Med reconciliation</span><span style="--c:3">Clinical substitution</span></div><em>Meds to bed reduces readmissions</em></div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>NCPA Digest (as reported); Drug Channels; AHRQ · CCM/RPM: approx. Medicare rates</span></div>
 </section>
@@ -273,38 +327,18 @@ h2 em{font-style:normal;color:var(--blue)}
 
 <!-- 3 · customers, relationships, partners, channels -->
 <section class="slide" data-n="who">
-  <p class="eyebrow a">3 · Business model · who</p>
+  <p class="eyebrow a">3 · Business model</p>
   <h2 class="a d1">Pharmacies solve providers' pain. <em>Providers send the patients.</em></h2>
-  <div class="who4">
+  <div class="kc a d2">
+    <div class="kcb"><h3>Key customers</h3><p><b>Independent pharmacies</b> (~19,000) and their <b>medically complex</b> Medicare patients</p></div>
+    <div class="kcb"><h3>Key partners</h3><p><b>Hospitals &amp; discharge teams</b>, <b>doctors (PCPs)</b>, ACOs, home health</p></div>
+  </div>
+  <div class="who5">
     <div class="vpt a d2"><div class="vh">Value proposition</div>
       <div class="vr"><b>Pharmacies</b><span class="pn">Thin margins</span><span class="ar">→</span><span class="gn">Complex patients + new revenue</span></div>
       <div class="vr"><b>Hospitals</b><span class="pn">Readmission penalties</span><span class="ar">→</span><span class="gn">Fewer readmissions</span></div>
       <div class="vr"><b>Discharge teams</b><span class="pn">Hours per patient</span><span class="ar">→</span><span class="gn">One call, all delivered</span></div>
       <div class="vr"><b>Doctors</b><span class="pn">Endless callbacks</span><span class="ar">→</span><span class="gn">Fewer calls, new billing</span></div>
-    </div>
-    <div class="fwcol">
-      <div class="fw a d2" aria-label="Flywheel: software frees our time, we meet providers’ needs, their pain solved, complex patients referred, providers send more">
-        <svg class="fwring" viewBox="0 0 430 430" aria-hidden="true"><circle cx="215.0" cy="215.0" r="160"/><g class="fwarrows"><path d="M301.0 79.6l8 6-8 6" transform="rotate(126.0 309.0 85.6)"/><path d="M359.2 258.4l8 6-8 6" transform="rotate(198.0 367.2 264.4)"/><path d="M207.0 369.0l8 6-8 6" transform="rotate(270.0 215.0 375.0)"/><path d="M54.8 258.4l8 6-8 6" transform="rotate(342.0 62.8 264.4)"/><path d="M113.0 79.6l8 6-8 6" transform="rotate(414.0 121.0 85.6)"/></g></svg>
-        <div class="fwhub"><div class="logo"><span class="par">(</span>Carepak<span class="par">)</span></div><span>the flywheel</span><b class="laps" id="laps">turn 1</b></div>
-        <div class="fwn" style="left:50.00%;top:12.79%;--k:0"><span>1</span>Software frees our time</div><div class="fwn" style="left:85.39%;top:38.50%;--k:1"><span>2</span>We meet providers’ needs</div><div class="fwn" style="left:71.87%;top:80.10%;--k:2"><span>3</span>Their pain, solved</div><div class="fwn" style="left:28.13%;top:80.10%;--k:3"><span>4</span>Complex patients referred</div><div class="fwn" style="left:14.61%;top:38.50%;--k:4"><span>5</span>Providers send more</div>
-        <i class="fwdot"></i>
-      </div>
-      <div class="chipsrow"><span class="ch2" data-lap="1">+ CCM</span><span class="ch2" data-lap="2">+ Clinical services</span><span class="ch2" data-lap="3">+ DME</span><span class="ch2" data-lap="4">+ More</span></div>
-    </div>
-  </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Pharmacies solve providers' pain · providers refer</span></div>
-</section>
-
-<!-- 4 · value prop + key activities -->
-<section class="slide" data-n="what">
-  <p class="eyebrow a">4 · Business model · how</p>
-  <h2 class="a d1">Who we serve. <em>What we do.</em></h2>
-  <div class="vp">
-    <div class="bm4s a d2">
-      <div class="bm"><h3>Customer segments</h3><ul><li><b>Buyer:</b> independent pharmacies (~19,000)</li><li><b>Patients:</b> Medicare, medically complex</li></ul></div>
-      <div class="bm"><h3>Relationships</h3><ul><li><b>Done for you:</b> owner only approves</li><li>Embedded with discharge teams</li></ul></div>
-      <div class="bm"><h3>Key partners</h3><ul><li>Physician practices, hospitals, ACOs</li><li>Home health, DME suppliers</li></ul></div>
-      <div class="bm"><h3>Channels</h3><ul><li>Founder-led sales to owners</li><li>Discharge planners and doctors refer</li></ul></div>
     </div>
     <div class="kwrap a d3">
       <div class="vh">Key activities</div>
@@ -315,33 +349,30 @@ h2 em{font-style:normal;color:var(--blue)}
       </div>
     </div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Done for you · aligned with providers</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Pharmacies solve providers' pain · providers refer</span></div>
 </section>
 
 <!-- 5 · revenue + cost -->
 <section class="slide" data-n="money">
-  <p class="eyebrow a">5 · Business model · money</p>
+  <p class="eyebrow a">4 · Business model · money</p>
   <h2 class="a d1">Free software. <em>We earn when the pharmacy earns.</em></h2>
   <p class="per a d1">One independent pharmacy · average month</p>
-  <div class="m5">
-    <div class="col">
-      <div class="vh a d2">Revenue</div>
-      <div class="rr a d2" style="--w:46.2%"><span>Share of clinical programs (25%)</span><i></i><b>$2,000</b></div><div class="rr a d2" style="--w:13.8%"><span>Discharge program (hospitals / ACOs)</span><i></i><b>$600</b></div><div class="rr a d3" style="--w:11.5%"><span>Service fee (billing, prior auths, ClaimGuard)</span><i></i><b>$500</b></div><div class="rr a d3" style="--w:11.5%"><span>DME margin share</span><i></i><b>$500</b></div><div class="rr a d3" style="--w:6.9%"><span>Inventory exchange (3%)</span><i></i><b>$300</b></div>
-      <div class="tot a d4"><span>Total revenue</span><b>$3,900</b></div>
-    </div>
-    <div class="col">
-      <div class="vh a d2">Cost</div>
-      <div class="cr a d3"><span>Care-coordination staff</span><b>−$1,000</b></div>
-      <div class="cr a d3"><span>Couriers, RPM devices, cloud, support</span><b>−$750</b></div>
-      <div class="tot cost a d3"><span>Total cost</span><b>−$1,750</b></div>
-      <div class="kpis a d4">
-        <div><span class="kn">$<span class="num" data-count="107500">0</span></span><span>LTV</span></div>
-        <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC (one-time)</span></div>
-        <div><span class="kn">~<span class="num" data-count="36">0</span> : 1</span><span>LTV : CAC</span></div>
-      </div>
+  <div class="m6">
+    <table class="bk a d2">
+      <tr><th>Revenue</th><th>How we get it</th><th>$ / month</th></tr>
+      <tr style="--r:0"><td>Clinical programs (our 25%)</td><td>CCM 60 × ~$60 + RPM 25 × ~$95 + BHI 10 × ~$45 + TCM 8 × ~$200 ≈ $8,000 billed by doctors × 25%</td><td>$2,000</td></tr><tr style="--r:1"><td>Discharge program</td><td>8 bedside discharge deliveries × $75, paid by hospital / ACO</td><td>$600</td></tr><tr style="--r:2"><td>Service fee</td><td>Billing, prior auths, ClaimGuard (flat)</td><td>$500</td></tr><tr style="--r:3"><td>DME share</td><td>$4,000 DME sales × 25% margin × 50% to us</td><td>$500</td></tr><tr style="--r:4"><td>Inventory exchange</td><td>3% fee on $10,000 traded between pharmacies</td><td>$300</td></tr>
+      <tr class="sum" style="--r:5"><td>Total revenue</td><td></td><td>$3,900</td></tr>
+      <tr><th>Cost</th><th></th><th></th></tr>
+      <tr class="c" style="--r:6"><td>Care-coordination staff</td><td>Runs the clinical programs</td><td>−$1,000</td></tr><tr class="c" style="--r:7"><td>Couriers, RPM devices, cloud, support</td><td>8 × $25 + 25 × $10 + $200 + $100</td><td>−$750</td></tr>
+      <tr class="sum c" style="--r:8"><td>Total cost</td><td></td><td>−$1,750</td></tr>
+    </table>
+    <div class="kpis v a d4">
+      <div><span class="kn">$<span class="num" data-count="107500">0</span></span><span>LTV = ($3,900 − $1,750) ÷ 2% monthly churn</span></div>
+      <div><span class="kn">$<span class="num" data-count="3000">0</span></span><span>CAC, one-time: sales + onboarding</span></div>
+      <div><span class="kn">~<span class="num" data-count="36">0</span> : 1</span><span>LTV : CAC</span></div>
     </div>
   </div>
-  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>LTV = ($3,900 − $1,750) ÷ 2% monthly churn · all figures are assumptions to test</span></div>
+  <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>All figures are assumptions to test; Medicare rates approximate</span></div>
 </section>
 
 </div>
@@ -382,7 +413,7 @@ function go(n){n=Math.max(0,Math.min(S.length-1,n));S[i].classList.remove('on');
  document.getElementById('pg').textContent=`${i+1} / ${S.length}`;S[i].querySelectorAll('[data-count]').forEach(count);
  if(S[i].dataset.n==='sol')track();else run++;try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
 const tl=document.getElementById('tl');S.forEach((s,k)=>{const b=document.createElement('b');b.innerHTML='<i></i>';b.title='Slide '+(k+1);b.onclick=e=>{e.stopPropagation();go(k)};tl.appendChild(b)});
-const DUR=[16000,16000,52000,12000,14000];
+const DUR=[7000,16000,16000,14000,14000];
 (function tick(){[...tl.children].forEach((b,k)=>{b.firstChild.style.width=k<i?'100%':k>i?'0':Math.min(100,(performance.now()-t0)/DUR[i]*100)+'%'});
  if(playing&&performance.now()-t0>=DUR[i]){if(i<S.length-1)go(i+1);else toggle(false)}requestAnimationFrame(tick)})();
 const pb=document.getElementById('play');function toggle(v){playing=v===undefined?!playing:v;pb.textContent=playing?'❚❚':'▶';pb.setAttribute('aria-label',playing?'Pause':'Play');if(playing)t0=performance.now()}
@@ -393,7 +424,6 @@ document.getElementById('fs').onclick=e=>{e.stopPropagation();try{document.fulls
 addEventListener('keydown',e=>{if(e.key===' '||e.key==='k'){e.preventDefault();toggle()}else if(['ArrowRight','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}else if(e.key==='r'||e.key==='R')go(i);else if(e.key==='f'||e.key==='F')document.getElementById('fs').click()});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
 const vb=document.getElementById('vbar');let idle;function wake(){vb.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>vb.classList.add('idle'),2500)}addEventListener('mousemove',wake);wake();
-setInterval(()=>{const sl=S[i];if(sl.dataset.n!=='who')return;if(performance.now()-t0<2400){sl.querySelectorAll('.ch2').forEach(c=>c.classList.remove('in'));document.getElementById('laps').textContent='turn 1'}const n=[...sl.querySelectorAll('.fwn')];const t=(performance.now()-t0-2400)/12000;if(t<0)return;const k=Math.floor(((t%1)*5+.5))%5;n.forEach((x,j)=>x.classList.toggle('lit',j===k));const lap=Math.floor(t)+1;document.getElementById('laps').textContent='turn '+lap;sl.querySelectorAll('.ch2').forEach(c=>c.classList.toggle('in',lap>+c.dataset.lap))},120);
 const h=parseInt((location.hash||'').slice(1));go(h>0?h-1:0);
 })();
 </script></body></html>
