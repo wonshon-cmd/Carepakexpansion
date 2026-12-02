@@ -33,14 +33,14 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
 .cover{position:relative;margin-top:96px}
 .lead{font-size:24px;line-height:1.4;color:#cfe3ec;margin:30px 0 0;max-width:30ch}
 /* 2 stat */
-.statrow{display:flex;align-items:center;gap:34px;margin-top:2px}
-.stat{line-height:.9}.stat .num,.stat .pct{font-family:var(--display);font-size:120px;letter-spacing:-4px;color:#fff}
+.statrow{display:flex;align-items:center;gap:44px;margin-top:40px}
+.stat{line-height:.9}.stat .num,.stat .pct{font-family:var(--display);font-size:168px;letter-spacing:-4px;color:#fff}
 .stat:last-child .num,.stat:last-child .pct{color:var(--sky)}
-.stat .cap{font-size:17px;color:#cfe3ec;margin-top:10px;letter-spacing:.1px}
-.arrow{width:120px;height:40px;fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stat .cap{font-size:21px;color:#cfe3ec;margin-top:10px;letter-spacing:.1px}
+.arrow{width:150px;height:50px;fill:none;stroke:var(--sky);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .on .arrow path{stroke-dasharray:140;stroke-dashoffset:140;animation:draw 1s .6s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.viz{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;margin-top:34px}
+.viz{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;margin-top:70px}
 .grid{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;width:300px}
 .grid i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18);transition:background .4s,transform .4s}
 .grid i.hot{background:var(--sky);transform:scale(1.25);box-shadow:0 0 10px rgba(127,205,238,.7)}
@@ -464,15 +464,6 @@ h1 em,h2 em,.punch em{font-style:normal;color:var(--blue)}
       <div class="bar"><i class="b1"></i><i class="b2"></i></div>
       <div class="barkey"><span><b class="k1"></b>Top 5%: 50%</span><span><b class="k2"></b>Other 95%: 50%</span></div>
       <p class="who">The medically complex: <b>10+ medications</b>, many doctors, frequent hospital stays.</p>
-    </div>
-  </div>
-  <div class="mine a d3">
-    <p class="minehd">At my pharmacy, Carepak Pharmacy, we already serve them:</p>
-    <div class="mrow">
-      <div class="mi" style="--k:0"><svg class="ic"><use href="#i-box"/></svg><b>Medications packaged</b><span>by dose time, every month</span></div>
-      <div class="mi" style="--k:1"><svg class="ic"><use href="#i-note"/></svg><b>Reconciled</b><span>one list across every doctor</span></div>
-      <div class="mi" style="--k:2"><svg class="ic"><use href="#i-truck"/></svg><b>Delivered upon discharge</b><span>at the bedside, before they go home</span></div>
-      <div class="mi" style="--k:3"><svg class="ic"><use href="#i-phone"/></svg><b>Monthly coordination &amp; follow-up</b><span>calls, refills, doctor updates</span></div>
     </div>
   </div>
   <div class="foot"><span>(Carepak) · Joseph Shon &amp; Gloria He</span><span>Source: AHRQ</span></div>
